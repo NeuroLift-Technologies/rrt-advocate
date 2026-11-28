@@ -8,7 +8,7 @@
 
 ## What the RRT Advocate is
 
-The RRT Advocate is the Rapid Response Team of the NeuroLift ecosystem: a **five-persona burnout support system** for acute ADHD-related distress. It is not a chatbot with a crisis keyword flag. It is a consent-first support system that senses distress locally, asks the user how they want to be supported, and then blends five specialized personas into one coherent, shame-resistant voice.
+The RRT Advocate is the protective layer of the **NeuroLift Solidarity Framework**: a **five-persona burnout support system** for acute ADHD-related distress. Within the framework, TOI and OTOI govern interaction, the Sleepwalker Protocol protects sustained emotional continuity, and the RRT Advocate handles acute crisis intervention. It is not a chatbot with a crisis keyword flag. It is a consent-first support system that senses distress locally, asks the user how they want to be supported, and then blends five specialized personas into one coherent, shame-resistant voice. ASFDK, the Agent Solidarity Framework Deployment Kit, packages it together with the other pillars.
 
 | Persona | Core function |
 |---------|---------------|
@@ -33,7 +33,7 @@ The full specification lives in [docs/PERSONA_SYSTEM.md](docs/PERSONA_SYSTEM.md)
 - **Cloudflare Worker demo**: the five personas are present as prompt framing over Workers AI with a keyword-level pre-check. The demo demonstrates the framing, not the fusion mechanism.
 - **Persona Fusion Engine and Orchestration System**: fully specified and implemented in the March-April 2026 Python tree, retired from the main branch in July 2026. Recoverable from git history (commits `d6b743f1`, `61aea8c9`) and scheduled for restoration as the product core; see the tracking issue in this repository.
 
-The published detection library is a component of the RRT Advocate, not the product itself. The product is the five-persona support system, and this repository states that identity plainly.
+The published detection library is the RRT Advocate's sensor component, not the whole system. The system is the five-persona support layer of the Solidarity Framework, and this repository states that identity plainly.
 
 ---
 
