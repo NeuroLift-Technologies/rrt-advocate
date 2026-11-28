@@ -8,7 +8,7 @@
 
 ## What the RRT Advocate is
 
-The RRT Advocate is the protective layer of the **NeuroLift Solidarity Framework**: a **five-persona burnout support system** for acute ADHD-related distress. Within the framework, TOI and OTOI govern interaction, the Sleepwalker Protocol protects sustained emotional continuity, and the RRT Advocate handles acute crisis intervention. It is not a chatbot with a crisis keyword flag. It is a consent-first support system that senses distress locally, asks the user how they want to be supported, and then blends five specialized personas into one coherent, shame-resistant voice. ASFDK, the Agent Solidarity Framework Deployment Kit, packages it together with the other pillars.
+The RRT Advocate **is** the five-persona burnout support system: Ash, Sol, Echo, Kai, and Myra, blended in real time into one coherent, shame-resistant voice for acute ADHD-related distress. It is not a chatbot with a crisis keyword flag. It is a consent-first support system that senses distress locally, asks the user how they want to be supported, and then blends the personas to meet the distress actually present. Today it operates as the protective layer of the **NeuroLift Solidarity Framework** (alongside TOI, OTOI, and the Sleepwalker Protocol, packaged by ASFDK); originally it was specified as a standalone product, and the five-persona system itself is unchanged. What the user meets in a moment of burnout is still Ash validating, Sol scaffolding, Echo interrupting the spiral, Kai redirecting focus, and Myra holding the floor.
 
 | Persona | Core function |
 |---------|---------------|
