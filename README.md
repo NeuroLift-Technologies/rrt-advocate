@@ -3,6 +3,38 @@
 **Real-Time Crisis Intervention & Protective Layer — Solidarity Framework**
 
 > *"When burnout hits, the cavalry arrives."*
+## What the RRT Advocate is
+
+The RRT Advocate is the Rapid Response Team of the NeuroLift ecosystem: a **five-persona burnout support system** for acute ADHD-related distress. It is not a chatbot with a crisis keyword flag. It is a consent-first support system that senses distress locally, asks the user how they want to be supported, and then blends five specialized personas into one coherent, shame-resistant voice.
+
+| Persona | Core function |
+|---------|---------------|
+| **Ash** | Burnout & Validation |
+| **Sol** | Executive Function Scaffolding |
+| **Echo** | Cognitive Narrative & Shame Spiral Interruption |
+| **Kai** | Focus & Drive Redirection |
+| **Myra** | Relational Safety & Co-regulation |
+
+**How support works (design):**
+
+1. The local-first Crisis Detection Engine (CDE) senses distress patterns: negative self-talk, task paralysis, overwhelm, and behavioral shifts.
+2. The user is asked first, through a tiered activation dialogue: "Just be here with me", "Words are too much", "Help me get unstuck", or "I'm okay, thanks" (dismiss). Consent and agency come before intervention.
+3. The Orchestration System blends the five personas in real time using weighted influence scores, producing a single unified response rather than switching between characters.
+4. Safety invariants hold throughout: Myra (relational safety) always maintains a minimum weight, dismiss is always honored with a cool-down, and the system never presents itself as a therapist or emergency service.
+
+The full specification lives in [docs/PERSONA_SYSTEM.md](docs/PERSONA_SYSTEM.md).
+
+## What currently ships (honest current state)
+
+- **Crisis Detection Engine (CDE)**, published as the npm and PyPI packages below: detection and assessment only. It is the sensor of the RRT Advocate, and it is the component currently shipped.
+- **Cloudflare Worker demo**: the five personas are present as prompt framing over Workers AI with a keyword-level pre-check. The demo demonstrates the framing, not the fusion mechanism.
+- **Persona Fusion Engine and Orchestration System**: fully specified and implemented in the March-April 2026 Python tree, retired from the main branch in July 2026. Recoverable from git history (commits `d6b743f1`, `61aea8c9`) and scheduled for restoration as the product core; see the tracking issue in this repository.
+
+The published detection library is a component of the RRT Advocate, not the product itself. The product is the five-persona support system, and this repository states that identity plainly.
+
+---
+
+
 
 ---
 
