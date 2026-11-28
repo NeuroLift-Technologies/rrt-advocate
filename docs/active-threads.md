@@ -1,7 +1,7 @@
 # Active Threads — `rrt-advocate`
 
 **Governance Standard**: ORG-DEV-OTOI-1.0.2
-**Last Updated**: 2026-11-22
+**Last Updated**: 2026-11-28
 
 > ⚠️ All agents MUST read this file before starting any work (OTOI Section 4.1 Step 4).
 > Do not start a thread that duplicates or conflicts with an in-progress item below.
@@ -13,6 +13,7 @@
 | Thread ID | Description | Agent | Branch | Status | Started |
 |---|---|---|---|---|---|
 | THREAD-008 | Retire the historical archive and repair repository navigation validation | Codex | `codex/retire-rrt-archive` | Pending review ([PR #51](https://github.com/NeuroLift-Technologies/rrt-advocate/pull/51)) | 2026-11-22 |
+| THREAD-009 | Restore the RRT Advocate identity: five-persona burnout support system; fix nltotoi.json beacon | Vibe | `docs/rrt-advocate-identity` | Pending review ([PR #54](https://github.com/NeuroLift-Technologies/rrt-advocate/pull/54)) | 2026-11-28 |
 
 ---
 
@@ -20,7 +21,7 @@
 
 | PR | Title | Agent | Status | Notes |
 |---|---|---|---|---|
-| _No pending reviews tracked by this table._ | | | | |
+| [PR #54](https://github.com/NeuroLift-Technologies/rrt-advocate/pull/54) | docs: RRT Advocate identity restoration (five-persona system) + nltotoi.json beacon fix | Vibe | Draft, awaiting Joshua review | Restoration workstream tracked in issue #55 |
 
 > **Architectural PRs #7–#10** (crisis-intervention protective layer) are all resolved: **#10 ✅ merged** (2026-04-21); **#7, #8, #9 ❌ closed** (superseded). No architectural PRs are currently pending review. Per OTOI Section 8, any future architectural change still requires Joshua W. Dorsey, Sr.'s explicit approval before merge.
 
