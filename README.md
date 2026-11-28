@@ -3,6 +3,9 @@
 **Real-Time Crisis Intervention & Protective Layer — Solidarity Framework**
 
 > *"When burnout hits, the cavalry arrives."*
+
+---
+
 ## What the RRT Advocate is
 
 The RRT Advocate is the Rapid Response Team of the NeuroLift ecosystem: a **five-persona burnout support system** for acute ADHD-related distress. It is not a chatbot with a crisis keyword flag. It is a consent-first support system that senses distress locally, asks the user how they want to be supported, and then blends five specialized personas into one coherent, shame-resistant voice.
