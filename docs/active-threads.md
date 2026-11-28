@@ -13,7 +13,7 @@
 | Thread ID | Description | Agent | Branch | Status | Started |
 |---|---|---|---|---|---|
 | THREAD-008 | Retire the historical archive and repair repository navigation validation | Codex | `codex/retire-rrt-archive` | Pending review ([PR #51](https://github.com/NeuroLift-Technologies/rrt-advocate/pull/51)) | 2026-11-22 |
-| THREAD-009 | Restore the RRT Advocate identity: five-persona burnout support system; fix nltotoi.json beacon | Vibe | `docs/rrt-advocate-identity` | Pending review ([PR #54](https://github.com/NeuroLift-Technologies/rrt-advocate/pull/54)) | 2026-11-28 |
+| THREAD-009 | README consolidation: original RRT AIdvocAIte README as foundation + implementation-status and framework-boundary clarifications (NLT-HND-2026-001-Vibe1); fix nltotoi.json beacon | Vibe | `docs/rrt-advocate-identity` | Pending review ([PR #54](https://github.com/NeuroLift-Technologies/rrt-advocate/pull/54)) | 2026-11-28 |
 
 ---
 
