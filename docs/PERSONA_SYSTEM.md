@@ -2,7 +2,7 @@
 
 **Version:** 2.1 (restated) | **Status:** Canonical design; restoration scheduled | **Authority:** Joshua W. Dorsey, Sr.
 
-**Position:** The RRT Advocate is the protective layer of the NeuroLift Solidarity Framework, not a standalone product. It is one of four pillars (TOI, OTOI, RRT Advocate, Sleepwalker) packaged by ASFDK. The five-persona system described here is its mechanism within the framework.
+**Identity:** The RRT Advocate is the five-persona burnout support system (Ash, Sol, Echo, Kai, Myra). That is the system, under both its original standalone specification (September 2025) and its current operation as the protective layer of the NeuroLift Solidarity Framework. The framework changes where it is deployed and what governs it; it does not change what the system is.
 
 This document is the canonical statement of what the RRT Advocate is and how the five-persona support system works. It consolidates the original September 2025 specification set (Crisis Detection Engine, Orchestration System, Persona Fusion Mechanism, Persona Specification Sheets, User Journey & Activation Dialogue) with the Notion Project Hub record, and it supersedes the assumption that the RRT Advocate is a detection library. The detection library is one component.
 
@@ -11,6 +11,8 @@ This document is the canonical statement of what the RRT Advocate is and how the
 Provide immediate, consent-first, shame-resistant support for acute ADHD-related distress: burnout, overwhelm, shutdown, task paralysis, shame spirals, and hyperfocus loops. The system is a support tool, never a therapist, never an emergency service, never the only safe support.
 
 ## 1a. Position Within the Solidarity Framework
+
+The five-persona system is the product; the framework is its operating context:
 
 - **TOI (Terms of Interaction):** the user's declared interaction preferences are the standing input the Orchestration System honors.
 - **OTOI (Orchestrated TOI):** multi-agent honoring layer; the Orchestration System operates under it.
