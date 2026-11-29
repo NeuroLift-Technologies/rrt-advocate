@@ -1,6 +1,6 @@
 # RRT Advocate: Persona System Specification (Canonical)
 
-**Version:** 2.1 (restated) | **Status:** Canonical design; restoration scheduled | **Authority:** Joshua W. Dorsey, Sr.
+**Version:** 2.2 (canonical; supersedes the intermediate v2.1 label) | **Status:** Canonical design; restoration scheduled | **Authority:** Joshua W. Dorsey, Sr.
 
 **Identity:** The RRT Advocate is the five-persona burnout support system (Ash, Sol, Echo, Kai, Myra). That is the system, under both its original standalone specification (September 2025) and its current operation as the protective layer of the NeuroLift Solidarity Framework. The framework changes where it is deployed and what governs it; it does not change what the system is.
 
@@ -18,7 +18,7 @@ The five-persona system is the product; the framework is its operating context:
 - **OTOI (Orchestrated TOI):** multi-agent honoring layer; the Orchestration System operates under it.
 - **RRT Advocate (this system):** the protective layer for acute distress. Its Crisis Detection Engine is an acute-distress detector, not a long-term drift detector.
 - **Sleepwalker Protocol:** the neighboring pillar that governs sustained emotional continuity across time; the boundary between the two is acute crisis (RRTA) versus cascades-of-drift over prolonged use (Sleepwalker).
-- **ASFDK:** the deployment kit that packages the four pillars; the RRTPrecheckResult contract is the bridge through which an ASFDK-deployed agent consults this protective layer.
+- **ASFDK:** the deployment kit that packages the four pillars. Planned integration: an `RRTPrecheckResult` contract will let ASFDK-deployed agents consult this protective layer before proceeding; no such contract is implemented yet.
 
 ## 2. System Flow
 
@@ -88,7 +88,7 @@ User configuration: default tone, custom button labels, and the ability to disab
 1. Recover the persona-era Python tree from git history into a reference branch; audit against this specification.
 2. Port the Orchestration System and Persona Fusion Engine to the TypeScript package alongside the CDE, with the CDE as its input sensor.
 3. Wire the Worker demo to consume the fusion engine so the demo demonstrates the mechanism, not the framing.
-4. Integrate with ASFDK through the RRTPrecheckResult contract so framework-deployed agents consult the protective layer.
+4. Integrate with ASFDK through the planned RRTPrecheckResult contract so framework-deployed agents consult the protective layer.
 5. Test against crisis simulation scenarios; pass nlt-redteam adversarial review; publish with prototype disclaimers intact.
 
 ## Provenance
