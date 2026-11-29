@@ -30,7 +30,7 @@
   ],
   "branch": "docs/rrt-advocate-identity",
   "pr_number": 54,
-  "next_agent_instructions": "Read README.md and docs/PERSONA_SYSTEM.md together: README is the product description, PERSONA_SYSTEM.md is the technical spec. Then Phase 1 of issue #55: recover the persona-era tree from git history (d6b743f1, 61aea8c9) and audit against the reference architecture. Commit format: [AGENT_NAME] type(scope): description.",
+  "next_agent_instructions": "Do NOT start Phase 1 of issue #55 without Joshua W. Dorsey, Sr.'s explicit authorization (OTOI Section 8). After authorization: read README.md and docs/PERSONA_SYSTEM.md together (README is the product description, PERSONA_SYSTEM.md is the technical spec), recover the persona-era tree from git history (d6b743f1, 61aea8c9), and audit it against the reference architecture. Commit format: [AGENT_NAME] type(scope): description.",
   "human_approval_needed": true,
   "human_approval_reason": "PR #54 merge, license discrepancy decision, and issue #55 Phase 1 authorization per OTOI Section 8"
 }
