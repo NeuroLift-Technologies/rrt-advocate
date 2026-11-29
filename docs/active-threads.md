@@ -12,8 +12,7 @@
 
 | Thread ID | Description | Agent | Branch | Status | Started |
 |---|---|---|---|---|---|
-| THREAD-008 | Retire the historical archive and repair repository navigation validation | Codex | `codex/retire-rrt-archive` | Pending review ([PR #51](https://github.com/NeuroLift-Technologies/rrt-advocate/pull/51)) | 2026-11-22 |
-| THREAD-009 | README consolidation: original RRT AIdvocAIte README as foundation + implementation-status and framework-boundary clarifications (NLT-HND-2026-001-Vibe1); fix nltotoi.json beacon | Vibe | `docs/rrt-advocate-identity` | Pending review ([PR #54](https://github.com/NeuroLift-Technologies/rrt-advocate/pull/54)) | 2026-11-28 |
+| THREAD-010 | [Issue #55](https://github.com/NeuroLift-Technologies/rrt-advocate/issues/55) Phase 1 recovery and audit | Codex | `codex/issue-55-phase-1` | Recovery and audit complete on local branch. Awaiting review. | 2026-11-28 |
 
 ---
 
@@ -21,7 +20,7 @@
 
 | PR | Title | Agent | Status | Notes |
 |---|---|---|---|---|
-| [PR #54](https://github.com/NeuroLift-Technologies/rrt-advocate/pull/54) | docs: RRT Advocate identity restoration (five-persona system) + nltotoi.json beacon fix | Vibe | Open (ready for review), awaiting Joshua review | Restoration workstream tracked in issue #55 |
+| — | — | — | — | No open architecture or restoration PR. |
 
 > **Architectural PRs #7–#10** (crisis-intervention protective layer) are all resolved: **#10 ✅ merged** (2026-04-21); **#7, #8, #9 ❌ closed** (superseded). No architectural PRs are currently pending review. Per OTOI Section 8, any future architectural change still requires Joshua W. Dorsey, Sr.'s explicit approval before merge.
 
@@ -38,6 +37,8 @@
 | THREAD-005 | Documentation automation follow-up for Dependabot Wrangler PR #27 | GPT-5.5/Cursor | `cursor/engineering-documentation-updates-bb4d` | ✅ Completed | 2026-06-22 | 2026-06-22 |
 | THREAD-006 | Documentation automation follow-up for PR #31 Worker assistant workflow docs | GPT-5.5/Cursor | `cursor/engineering-documentation-updates-ea95` | ✅ Merged ([PR #34](https://github.com/NeuroLift-Technologies/rrt-advocate/pull/34)) | 2026-06-22 | 2026-06-22 |
 | THREAD-007 | Document mixed license surfaces after PR #32 Apache-2.0 metadata update | Cursor Automation (GPT-5.5) | `cursor/engineering-documentation-updates-d03e` | ✅ Completed | 2026-06-22 | 2026-06-22 |
+| THREAD-008 | Retire the historical archive and repair repository navigation validation | Codex | `codex/retire-rrt-archive` | ✅ Merged ([PR #51](https://github.com/NeuroLift-Technologies/rrt-advocate/pull/51)) | 2026-11-22 | 2026-11-22 |
+| THREAD-009 | Consolidate the README, introduce the canonical persona specification, and repair the nltotoi.json beacon | Vibe | `docs/rrt-advocate-identity` | ✅ Merged ([PR #54](https://github.com/NeuroLift-Technologies/rrt-advocate/pull/54)) | 2026-11-28 | 2026-11-28 ET |
 
 ---
 

@@ -135,12 +135,12 @@ The full technical specification (weighting algorithm, blend logic, activation b
 
 ## Crisis Detection Engine (CDE)
 
-The CDE is **non-negotiably local-first** — all analysis occurs on the user's device. Zero cloud dependency for crisis detection. The CDE is the component currently published as the npm and PyPI packages; see [Implementation Status](#implementation-status).
+The CDE is the detection and assessment component published as npm and PyPI libraries. The libraries can run locally. The RRT Advocate design also permits hosted or hybrid processing when a deployment defines and discloses its data handling. See [Implementation Status](#implementation-status).
 
 ### 3-Layer Pipeline
 
 **Layer 1 — Keyword & Semantic Field Analysis**
-High-speed on-device NLP scanning against distress libraries:
+High-speed scanning against distress libraries:
 - Negative Self-Talk patterns ("I'm worthless," "I can't do anything right")
 - Overwhelm indicators ("Everything hurts," "I'm drowning," "Too much")
 - Task Avoidance language ("I can't," "It's too hard," "I'm stuck")
@@ -292,13 +292,11 @@ This report exists to:
 
 ## Privacy Architecture
 
-- **100% local processing** for crisis detection and initial response
-- **Zero data transmission** for assessment
-- **Encrypted crisis logs** with user-controlled keys
-- **User-controlled sharing** — complete control over crisis data
-- **Opt-in recovery tracking** — nothing stored without explicit consent
+- **Deployment-specific processing.** Detection and response may run locally, use hosted processing, or combine the two. Disclose hosted processing before use, describe what data is sent, and honor the applicable consent and sharing choices.
+- **Data minimization.** Share only the inputs required for each processing step. Define retention and deletion for each deployment.
+- **User-controlled sharing and opt-in recovery tracking.** Encrypted crisis logs with user-controlled keys are part of the design. Recovery tracking requires explicit consent.
 
-**Local-first scope:** these properties belong to the canonical local engine. The hosted Cloudflare Worker demonstration processes messages through Workers AI and must not inherit these claims; it discloses hosted processing. See [Implementation Status](#implementation-status).
+The published CDE libraries can assess inputs locally. The hosted Cloudflare Worker demo sends submitted chat messages to Workers AI to generate replies. See [Implementation Status](#implementation-status).
 
 ---
 
@@ -357,6 +355,7 @@ pip install rrt-advocate                           # Python CDE
 These packages expose the CDE detection and assessment APIs only; see each package's README for usage. The five-persona support system is not yet in these packages.
 
 **Restoration workstream:** [issue #55](https://github.com/NeuroLift-Technologies/rrt-advocate/issues/55) tracks the phased restoration of the Persona Fusion Engine as the working mechanism, with the CDE as its sensor.
+The [Phase 1 audit](docs/persona-restoration-audit.md) records the historical source and the gaps against the current specification.
 
 ---
 

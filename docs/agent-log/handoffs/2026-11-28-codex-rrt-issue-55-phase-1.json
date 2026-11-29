@@ -1,0 +1,40 @@
+{
+  "$schema": "ORG-DEV-OTOI-1.0.2/handoff-record",
+  "agent_name": "Codex",
+  "platform": "other",
+  "session_id": "codex-rrt-issue-55-phase-1-2026-11-28",
+  "working_repo": "NeuroLift-Technologies/rrt-advocate",
+  "session_started": "2026-11-28T22:03:09-05:00",
+  "session_ended": "2026-11-28T22:05:48-05:00",
+  "otoi_version": "ORG-DEV-OTOI-1.0.2",
+  "task_description": "Issue #55 Phase 1 recovery and audit, original design review, and processing requirement update authorized by Joshua W. Dorsey, Sr.",
+  "work_completed": [
+    "Pinned the exact persona-era Python tree at 61aea8c9 on local branch reference/issue-55-persona-python and confirmed d6b743f1 is an ancestor.",
+    "Reviewed the supplied original CDE, system flow, orchestration, fusion, persona, and activation documents and the two Gemini handoff diagrams.",
+    "Audited the historical implementation against the canonical specification and recorded the gaps in docs/persona-restoration-audit.md.",
+    "Removed the exclusively on-device processing requirement from the current design and documented disclosure, data minimization, consent, and sharing for hosted and hybrid deployments.",
+    "Ran the recovered Python test suite with 110 passing tests and confirmed the Myra weight, contributor count, TOI filter, and dismissal gaps with targeted probes.",
+    "Reconciled completed threads for merged PRs #51 and #54 and recorded issue #55 Phase 1."
+  ],
+  "work_remaining": [
+    "Review the Phase 1 branch and reconcile the old processing invariant on issue #55 with the revised specification.",
+    "Decide the activation adapter, Myra floor interaction with TOI and opt-out, emergency consent and cool-down policy, final output validation behavior, and deployment-specific data boundaries for later phases.",
+    "Keep the Python CDE conformance findings and local ADR-001 review available for their respective follow-up work."
+  ],
+  "blockers": [],
+  "escalations_filed": [],
+  "files_modified": [
+    "README.md",
+    "docs/PERSONA_SYSTEM.md",
+    "docs/rrt-aidvocaite-worker.md",
+    "docs/persona-restoration-audit.md",
+    "docs/active-threads.md",
+    "docs/agent-log/registrations/2026-11-28-codex-rrt-issue-55-phase-1.json",
+    "docs/agent-log/handoffs/2026-11-28-codex-rrt-issue-55-phase-1.json"
+  ],
+  "branch": "codex/issue-55-phase-1",
+  "pr_number": null,
+  "next_agent_instructions": "Read the audit and canonical specification together. Use the recovered source as historical evidence for the TypeScript port once its scope and policy decisions are authorized. The older checkout contains a separate uncommitted Kilo ADR-001 handoff.",
+  "human_approval_needed": true,
+  "human_approval_reason": "Joshua authorized Phase 1 and the processing requirement update. Architecture and safety policy decisions for the subsequent implementation still require owner review."
+}

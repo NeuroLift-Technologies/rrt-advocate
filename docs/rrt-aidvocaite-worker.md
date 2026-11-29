@@ -158,6 +158,6 @@ the user's control.
 
 ## Safety and architecture constraints
 
-The Python crisis engine remains the source implementation for local-first RRT behavior. The Worker surface is a hosted assistant layer and does not replace the Python CDE, TOI/OTOI, or intervention pipeline.
+The published Python and TypeScript CDE libraries support local detection and assessment. The hosted Worker demo uses its own keyword pre-check and sends prepared chat messages to Workers AI for generation. See the [Persona System Specification](PERSONA_SYSTEM.md) for the planned fusion mechanism and deployment-specific privacy requirements.
 
 The Worker pre-check is a lightweight route-level signal for response framing. Do not treat it as a replacement for `config/crisis_thresholds.yaml`, the Python CDE, or the package-local CDE library. Changes to crisis detection thresholds, persona blending, or safety-critical intervention behavior require escalation under the repository governance rules.

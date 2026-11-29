@@ -22,8 +22,8 @@ The five-persona system is the product; the framework is its operating context:
 
 ## 2. System Flow
 
-1. **Main AI Interface (normal chat)** streams conversation locally to the Crisis Detection Engine.
-2. **Crisis Detection Engine (CDE), local-first.** Three layers: keyword and semantic field analysis, sentiment and tone analysis, and behavioral pattern analysis (response latency, interaction frequency, message complexity, looping). A cumulative Crisis Score over a rolling window crosses a configurable threshold and fires an Activation Trigger. Only an anonymized trigger payload leaves the CDE.
+1. **Main AI Interface (normal chat)** supplies conversation inputs to the Crisis Detection Engine within the deployment's disclosed processing boundary.
+2. **Crisis Detection Engine (CDE).** Three layers analyze keywords and semantic fields, sentiment and tone, and behavioral patterns (response latency, interaction frequency, message complexity, and looping). A cumulative Crisis Score over a rolling window crosses a configurable threshold and fires an Activation Trigger. The trigger carries the assessment signals needed to start orchestration. A trigger-only handoff can support a deployment that keeps detection inputs local.
 3. **Tiered Activation Dialogue.** The interface gently pauses and offers the user agency: how they want to be supported, or dismissal. This is the consent gate; nothing proceeds without it.
 4. **Orchestration System.** Receives the trigger and the user's tone choice, then runs the Persona Fusion Mechanism each conversational turn: Analyze, Weight, Blend, Generate, Deliver, repeat.
 5. **RRT Deployed Interface.** A single blended persona speaks, in crisis support mode, with low-cognitive-load options such as binary response buttons when words are too much.
@@ -54,7 +54,7 @@ The system does not switch between personas. The Orchestration System maintains 
 - **User set data (static):** pre-configured preferences (for example, a directive-leaning baseline for Sol).
 - **Real-time feedback (loop):** positive reception maintains or raises current weights; dismissal of validation in favor of "what should I do?" rapidly re-weights toward Sol.
 
-Weights of unengaged personas decay over turns. Blending combines dialogue fragments and strategic intents of the top two or three weighted personas into one coherent response: "It sounds like you're feeling completely exhausted, and it makes perfect sense that you feel that way" blends Echo's reflective opening with Ash's validation. Generation is smoothing, not creativity: a lightweight on-device model turns blended fragments into natural language.
+Weights of unengaged personas decay over turns. Blending combines dialogue fragments and strategic intents of the top two or three weighted personas into one coherent response: "It sounds like you're feeling completely exhausted, and it makes perfect sense that you feel that way" blends Echo's reflective opening with Ash's validation. Generation smooths the selected fragments into natural language while preserving their strategic intent. It may run locally or use a disclosed hosted model under the deployment's data handling and consent rules.
 
 ## 5. Activation Dialogue (consent gate)
 
@@ -73,7 +73,7 @@ User configuration: default tone, custom button labels, and the ability to disab
 - Blended output passes a validation check before delivery, as a separately specified control. This output-validation control is specified here but not yet implemented; see the restoration roadmap.
 - Dismiss is always honored; cool-down prevents immediate re-triggering except on severe escalation.
 - The system never claims to be therapy, medical advice, or a crisis service; emergency resources (988 in the US) are surfaced in documentation and interfaces.
-- Local-first processing; the CDE never transmits raw conversation data.
+- Local, hosted, and hybrid deployments must disclose where detection and response processing occur and which data is shared. Honor the user's applicable consent and sharing choices, minimize transmitted inputs, and define retention and deletion for the deployment.
 
 ## 7. Current State vs. Target State
 
@@ -86,8 +86,8 @@ User configuration: default tone, custom button labels, and the ability to disab
 
 ## 8. Restoration Roadmap
 
-1. Recover the persona-era Python tree from git history into a reference branch; audit against this specification.
-2. Port the Orchestration System and Persona Fusion Engine to the TypeScript package alongside the CDE, with the CDE as its input sensor.
+1. Recover the persona-era Python tree from Git history and [audit it against this specification](persona-restoration-audit.md).
+2. Port the Orchestration System and Persona Fusion Engine to TypeScript with the CDE as its input sensor. Verify that a separate output-validation step checks the final response before delivery.
 3. Wire the Worker demo to consume the fusion engine so the demo demonstrates the mechanism, not the framing.
 4. Integrate with ASFDK through the planned RRTPrecheckResult contract so framework-deployed agents consult the protective layer.
 5. Test against crisis simulation scenarios; pass nlt-redteam adversarial review; publish with prototype disclaimers intact.
@@ -95,6 +95,7 @@ User configuration: default tone, custom button labels, and the ability to disab
 ## Provenance
 
 - Original specification set, version 1.0, September 11, 2025 (CDE spec, Orchestration System spec, Persona Fusion Mechanism, Persona Specification Sheets, User Journey & Activation Dialogue Tree).
+- Owner direction during issue #55 Phase 1 removed the requirement for exclusively on-device processing. The original documents record the earlier privacy design.
 - NeuroLift Technologies Project Hub (Notion): RRT Advocate - Crisis Intervention & ADHD Support.
 - Architecture review of June 2, 2026 (demo-vs-mechanism gap, Myra floor, safety edge).
 - Repository history: initial push 2025-09-26; protective-layer refactor merged 2026-04-21 (PR #10); TypeScript CDE port 2026-06-17 (PR #28); legacy Python archived 2026-07-31 (PR #45); obsolete files retired 2026-11-22 (PR #51).
