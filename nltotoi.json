@@ -5,7 +5,7 @@
     "name": "NeuroLift-Technologies/rrt-advocate",
     "purpose": "RRT Advocate: crisis detection library (CDE) and five-persona burnout support system (RRTA)",
     "mode": "production",
-    "visibility": "private",
+    "visibility": "public",
     "audience": "internal-coding-agents"
   },
   "canonical_contract": "NLT-DEV-OTOI.md",
