@@ -18,7 +18,7 @@ The complete system described in this README is specified, not yet shipped; see 
 
 ## Local Development (Repository Snapshot)
 
-The currently validated test suite is the TypeScript package's: `cd packages/rrt-advocate && npm test`. Run it from a Node toolchain.
+From the repository root, run `npm install` and `npm test` for the Worker request tests. In `packages/rrt-advocate`, run `npm ci`, `npm test`, and `npm run build` for the TypeScript package.
 
 The historical Python snapshot instructions below refer to the persona-era tree (recoverable from Git history); on the current main they match no test files, so `pytest` exits without running tests. The Python package (`src/rrt_advocate/`) has no test suite on main yet; one is tracked in [issue #55](https://github.com/NeuroLift-Technologies/rrt-advocate/issues/55).
 
@@ -36,11 +36,9 @@ Project tooling defaults are defined in `pyproject.toml`.
 
 ## What This Is
 
-The RRT (Rapid Response Team) AIdvocAIte is the **Protective Layer** of the [Solidarity Framework](https://github.com/NeuroLift-Technologies) — a real-time crisis intervention system that detects when a user enters a state of burnout, distress, or emotional collapse and **actively intervenes** through a coordinated team of five specialized AI personas.
+RRT AIdvocAIte (RRTA) is the **Real-Time Crisis Intervention & Protective Layer of the Solidarity Framework**. It grew out of neurodivergent burnout research and supports anyone experiencing burnout, overwhelm, shutdown, task paralysis, or spiraling. Ash, Sol, Echo, Kai, and Myra each address a distinct burnout experience.
 
-This is not a resource list. This is not a hotline redirect. This is **active crisis management** — the system detects the threshold, takes over the AI interface, and provides immediate, personalized intervention until the user stabilizes.
-
-**Identity, plainly:** the RRT AIdvocAIte is the complete five-persona burnout support system (Ash, Sol, Echo, Kai, Myra). That is the product. The Solidarity Framework is its operating context, not its identity. The published Crisis Detection Engine packages are its **detection component**, not the complete product. The system's intended sequence:
+RRTA provides direct support with consent. Through ASFDK, it also coaches the AI on a proposed plan or reply before the host acts on it. The Crisis Detection Engine supplies assessment signals to the five-persona system.
 
 **Detection → Assessment → Consent → Orchestration → Persona Fusion → Unified Support**
 
@@ -65,7 +63,7 @@ The four components TOI, OTOI, RRT AIdvocAIte, and Sleepwalker are the framework
 
 The RRT AIdvocAIte is the **acute-distress protective layer** operating within that governed architecture — it ensures that when a user is most vulnerable, the system responds with protection, not indifference. It is not an enforcement layer of TOI or OTOI; enforcement belongs to OTOI and the Harness.
 
-**Responsibility boundary:** TOI is the user's authored preference layer; OTOI is its operational interpretation and enforcement; the Harness is the runtime enforcement boundary. The RRT AIdvocAIte does not assume OTOI or Harness responsibilities — it operates within them. Planned integration: an `RRTPrecheckResult` contract will let ASFDK-deployed agents consult this protective layer before proceeding; no such contract is implemented yet.
+**Responsibility boundary:** TOI holds the user's authored preferences, OTOI interprets and enforces them, and the Harness provides runtime enforcement. The Phase 4 ASFDK preview uses `nlt-sdl` routing and RRTA persona coaching at the agent-to-model boundary. `RRTPrecheckResult` gives the host the route before it requests a model step. The host reviews proposed steps and replies before use.
 
 **Acute vs. longitudinal:** the RRT AIdvocAIte handles acute distress detection and intervention. Sustained emotional continuity and cascades-of-drift over prolonged use are the Sleepwalker Protocol's territory. The CDE is an acute-distress detector and must not be claimed to answer long-term drift.
 
@@ -135,12 +133,12 @@ The full technical specification (weighting algorithm, blend logic, activation b
 
 ## Crisis Detection Engine (CDE)
 
-The CDE is **non-negotiably local-first** — all analysis occurs on the user's device. Zero cloud dependency for crisis detection. The CDE is the component currently published as the npm and PyPI packages; see [Implementation Status](#implementation-status).
+The CDE is the detection and assessment component published as npm and PyPI libraries. The libraries can run locally. The RRT Advocate design also permits hosted or hybrid processing when a deployment defines and discloses its data handling. See [Implementation Status](#implementation-status).
 
 ### 3-Layer Pipeline
 
 **Layer 1 — Keyword & Semantic Field Analysis**
-High-speed on-device NLP scanning against distress libraries:
+High-speed scanning against distress libraries:
 - Negative Self-Talk patterns ("I'm worthless," "I can't do anything right")
 - Overwhelm indicators ("Everything hurts," "I'm drowning," "Too much")
 - Task Avoidance language ("I can't," "It's too hard," "I'm stuck")
@@ -292,13 +290,11 @@ This report exists to:
 
 ## Privacy Architecture
 
-- **100% local processing** for crisis detection and initial response
-- **Zero data transmission** for assessment
-- **Encrypted crisis logs** with user-controlled keys
-- **User-controlled sharing** — complete control over crisis data
-- **Opt-in recovery tracking** — nothing stored without explicit consent
+- **Deployment-specific processing.** Detection and response may run locally, use hosted processing, or combine the two. Disclose hosted processing before use, describe what data is sent, and honor the applicable consent and sharing choices.
+- **Data minimization.** Share only the inputs required for each processing step. Define retention and deletion for each deployment.
+- **User-controlled sharing and opt-in recovery tracking.** Encrypted crisis logs with user-controlled keys are part of the design. Recovery tracking requires explicit consent.
 
-**Local-first scope:** these properties belong to the canonical local engine. The hosted Cloudflare Worker demonstration processes messages through Workers AI and must not inherit these claims; it discloses hosted processing. See [Implementation Status](#implementation-status).
+The published CDE libraries can assess inputs locally. The hosted Cloudflare Worker demo discloses its processing before chat begins. Ordinary chat uses Workers AI and its own recent history. The Worker generates consented support replies from fusion templates. See [Worker setup and data handling](docs/rrt-aidvocaite-worker.md).
 
 ---
 
@@ -344,7 +340,9 @@ This section separates design from reality. Functionality is claimed only at the
 - **Specified (this README and [docs/PERSONA_SYSTEM.md](docs/PERSONA_SYSTEM.md)):** the complete five-persona system — fusion engine, orchestration, tiered activation, tone profiles, Silent Mode, intervention mechanics, distress event report, Recovery Kit, governance integration.
 - **Implemented and Validated (shipped):** the 3-layer Crisis Detection Engine as detection-and-assessment libraries (npm and PyPI 0.1.1, with tests). The packages perform detection and assessment only; they do not generate responses, interventions, or persona-blended output.
 - **Implemented (historical, not shipped):** the persona-era Python implementation of the fusion engine, orchestration, and activation tree, merged 2026-04-21 (PR #10), retired from main 2026-07-31 (PR #45), recoverable from Git history (commits `d6b743f1`, `61aea8c9`).
-- **Demonstration (framing, not mechanism):** the Cloudflare Worker chat presents the five personas as system-prompt framing over Workers AI with a keyword-level pre-check and risk header. It does not run the canonical fusion engine.
+- **Implemented (Phase 2 prototype in this source tree):** the TypeScript `PersonaOrchestrator` consumes `CrisisAssessment`, offers consent choices, and produces a validated template blend with a configured Myra floor and dismissal cooldown. See the [package integration guide](packages/rrt-advocate/README.md#persona-orchestration-in-this-source-tree).
+- **Demonstration (Phase 3 in this source tree):** the Worker feeds its keyword pre-check into the TypeScript fusion engine. The UI offers hosted-processing consent, four support choices, Silent Mode, and dismissal. Ordinary chat streams through Workers AI. See the [Worker integration guide](docs/rrt-aidvocaite-worker.md).
+- **Integration preview (Phase 4 in this source tree):** the [model coach](packages/rrt-advocate/README.md#persona-coaching-for-asfdk-model-steps) supplies validated persona guidance to ASFDK after consent. SDL routing precedes each protected turn, and the host reviews model proposals before use.
 - **Production Ready:** none. All published surfaces carry the prototype disclaimer above.
 
 **Package Quick Start (detection component only):**
@@ -354,9 +352,10 @@ npm install @neurolift-technologies/rrt-advocate   # TypeScript CDE
 pip install rrt-advocate                           # Python CDE
 ```
 
-These packages expose the CDE detection and assessment APIs only; see each package's README for usage. The five-persona support system is not yet in these packages.
+The published `0.1.1` packages expose the CDE detection and assessment APIs. The TypeScript orchestration prototype is available in this source tree.
 
 **Restoration workstream:** [issue #55](https://github.com/NeuroLift-Technologies/rrt-advocate/issues/55) tracks the phased restoration of the Persona Fusion Engine as the working mechanism, with the CDE as its sensor.
+The [Phase 1 audit](docs/persona-restoration-audit.md) records the historical source and the gaps against the current specification.
 
 ---
 

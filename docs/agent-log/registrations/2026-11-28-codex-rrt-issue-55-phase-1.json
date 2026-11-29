@@ -1,0 +1,21 @@
+{
+  "$schema": "ORG-DEV-OTOI-1.0.2/agent-registration",
+  "agent_name": "Codex",
+  "platform": "other",
+  "session_id": "codex-rrt-issue-55-phase-1-2026-11-28",
+  "working_repo": "NeuroLift-Technologies/rrt-advocate",
+  "task_description": "Recover and audit the persona-era Python tree for issue #55. Review the original RRT Advocate documents and remove the requirement for exclusively on-device processing from the current product and persona specification.",
+  "scope_confirmed_by_human": true,
+  "session_started": "2026-11-28T22:03:09-05:00",
+  "otoi_version": "ORG-DEV-OTOI-1.0.2",
+  "steps_completed": {
+    "read_otoi_contract": true,
+    "read_agents_md": true,
+    "read_claude_md": true,
+    "read_active_threads": true,
+    "self_registered": true
+  },
+  "active_thread_conflicts_checked": true,
+  "escalation_needed": true,
+  "escalation_reason": "The port and its policy and deployment decisions remain for owner review following the Phase 1 audit."
+}

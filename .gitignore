@@ -4,6 +4,7 @@ tests/**/__pycache__/
 data/
 node_modules/
 .wrangler/
+/.dev.vars*
 dist/
 .venv/
 venv/

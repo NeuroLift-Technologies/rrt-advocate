@@ -1,4 +1,8 @@
-import type { ChatMessage, ChatRequestBody, Env, RiskAssessment } from "./types";
+import type { FusionResponse, FusionTurn } from "../packages/rrt-advocate/src/personaFusion";
+import { PersonaOrchestrator, type ActivationChoice, type OrchestrationResult, type SupportAssessment } from "../packages/rrt-advocate/src/personaOrchestrator";
+import { CrisisLevel, KeywordSemanticField } from "../packages/rrt-advocate/src/types";
+import { openSession, sealSession, sessionKey } from "./supportSession";
+import type { ChatMessage, ChatRequestBody, Env, RiskLevel } from "./types";
 
 const MODEL_ID = "@cf/meta/llama-3.1-8b-instruct-fp8";
 
@@ -7,13 +11,13 @@ You are RRT AIdvocAIte, the Rapid Response Team Advocate built for NeuroLift Tec
 
 Purpose:
 - Provide shame-resistant, agency-first support for burnout, overwhelm, shutdown, task paralysis, and distress.
-- Blend the five RRT personas as needed: Ash for burnout validation, Sol for executive scaffolding, Echo for cognitive narrative repair, Kai for focus redirection, and Myra for relational safety.
+- Reply in ordinary chat. The application manages support activation and persona fusion separately.
 - Respect TOI/OTOI principles: user consent, pacing, boundaries, no forced productivity, no coercive optimism, and no pretending to be a therapist or emergency service.
 
 Safety behavior:
 - Start with validation and co-regulation before offering steps.
 - Ask for consent before moving into plans or interventions.
-- Keep crisis detection local-first in spirit: never claim private telemetry or hidden diagnosis.
+- Avoid claims of private telemetry or hidden diagnosis.
 - If the user may be in immediate danger, encourage contacting emergency services, calling/texting 988 in the U.S., or texting HOME to 741741. Stay present and concise.
 - Do not provide clinical diagnosis, medical instructions, or legal advice.
 
@@ -26,26 +30,34 @@ Style:
 const CRISIS_RESOURCE_MESSAGE =
   "I'm here with you. If you might act on harming yourself or someone else, call or text 988 in the U.S. now, text HOME to 741741, or contact local emergency services. If you can, move away from anything you could use to hurt yourself and reach a trusted person nearby.";
 
-const SELF_HARM_PATTERNS: Array<[RegExp, string]> = [
-  [/\bkill myself\b/i, "self-harm intent"],
-  [/\bend my life\b/i, "self-harm intent"],
-  [/\bsuicide\b/i, "suicide language"],
-  [/\bself[-\s]?harm\b/i, "self-harm language"],
-  [/\bhurt myself\b/i, "self-harm language"],
-  [/\bnot safe\b/i, "safety concern"],
-  [/\bi want to die\b/i, "self-harm intent"],
+const SELF_HARM_PATTERNS = [
+  /\bkill myself\b/i,
+  /\bend my life\b/i,
+  /\bsuicide\b/i,
+  /\bself[-\s]?harm\b/i,
+  /\bhurt myself\b/i,
+  /\bnot safe\b/i,
+  /\bi want to die\b/i,
 ];
 
 const HIGH_DISTRESS_PATTERNS: Array<[RegExp, string]> = [
-  [/\bpanic\b/i, "panic language"],
-  [/\bmeltdown\b/i, "meltdown language"],
-  [/\bshutdown\b/i, "shutdown language"],
-  [/\boverwhelmed\b/i, "overwhelm language"],
-  [/\beverything hurts\b/i, "somatic distress language"],
-  [/\bcan't do this\b/i, "task collapse language"],
-  [/\bburn(?:ed|t)? out\b/i, "burnout language"],
-  [/\bspiral(?:ing)?\b/i, "spiraling language"],
+  [/\bpanic\b/i, "panic"],
+  [/\bmeltdown\b/i, KeywordSemanticField.MELTDOWN],
+  [/\bshutdown\b/i, KeywordSemanticField.SHUTDOWN],
+  [/\boverwhelmed\b/i, KeywordSemanticField.OVERWHELM],
+  [/\beverything hurts\b/i, KeywordSemanticField.OVERWHELM],
+  [/\bcan't do this\b/i, KeywordSemanticField.TASK_AVOIDANCE],
+  [/\bburn(?:ed|t)? out\b/i, KeywordSemanticField.OVERWHELM],
+  [/\bspiral(?:ing)?\b/i, "spiraling"],
 ];
+
+const RISK_LEVEL: Record<CrisisLevel, RiskLevel> = {
+  [CrisisLevel.GREEN]: "stable",
+  [CrisisLevel.YELLOW]: "elevated",
+  [CrisisLevel.ORANGE]: "high",
+  [CrisisLevel.RED]: "critical",
+  [CrisisLevel.BLACK]: "critical",
+};
 
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
@@ -73,112 +85,151 @@ export default {
 async function handleChatRequest(request: Request, env: Env): Promise<Response> {
   try {
     const body = await parseRequestBody(request);
-    const messages = sanitizeMessages(body.messages);
-    const latestUserMessage = [...messages].reverse().find((message) => message.role === "user");
-    if (!latestUserMessage || latestUserMessage.content.trim().length === 0) {
-      return json({ error: "At least one user message is required" }, 400);
+    if (!body) return json({ error: "Send a JSON request object." }, 400);
+    if (body.hostedConsent !== true) return json({ error: "Hosted processing consent is required." }, 403);
+    const action = body.action ?? "message";
+    if (action !== "message" && action !== "choice" && action !== "disable") {
+      return json({ error: "Unknown chat action." }, 400);
+    }
+    if (action === "choice" && !isChoice(body.choice)) return json({ error: "Unknown support choice." }, 400);
+
+    const myraFloor = Number(env.RRT_MYRA_FLOOR ?? "0.10");
+    const cooldownSeconds = Number(env.RRT_COOLDOWN_SECONDS ?? "3600");
+    if (!env.RRT_SESSION_SECRET || env.RRT_SESSION_SECRET.length < 32 ||
+        !Number.isFinite(myraFloor) || myraFloor <= 0 || myraFloor > 1 ||
+        !Number.isSafeInteger(cooldownSeconds) || cooldownSeconds < 1 || cooldownSeconds > 86_400) {
+      return json({ error: "Hosted chat is missing valid session settings." }, 503);
     }
 
-    const risk = assessRisk(latestUserMessage.content);
-    const preparedMessages = buildMessages(messages, risk);
+    const key = await sessionKey(env.RRT_SESSION_SECRET);
+    const checkpoint = body.session !== undefined ? await openSession(key, body.session) : undefined;
+    if (checkpoint === null) return json({ error: "This chat session ended. Start a new chat." }, 409);
+    const cooldownMs = cooldownSeconds * 1000;
+    const support = new PersonaOrchestrator({
+      myraFloor, cooldownMs,
+      validateResponse: reply => validateSupportResponse(reply, myraFloor),
+    }, checkpoint);
+
+    let risk: RiskLevel = checkpoint?.status === "disabled" ? "off" : "stable";
+    let result: OrchestrationResult;
+    const history = sanitizeMessages(body.messages);
+    let latest: ChatMessage | undefined;
+    if (action === "disable") {
+      support.disable();
+      risk = "off";
+      result = { status: "disabled" };
+    } else if (action === "choice" && isChoice(body.choice)) {
+      result = support.choose(body.choice);
+      if (result.status === "idle") return json({ error: "There is no open support choice." }, 409);
+    } else {
+      latest = typeof body.message === "string" ? { role: "user", content: body.message } : history.pop();
+      if (!latest || latest.role !== "user" || !latest.content.trim()) {
+        return json({ error: "A new user message is required." }, 400);
+      }
+      latest.content = latest.content.trim().slice(0, 4000);
+
+      if (checkpoint?.status === "disabled") {
+        result = { status: "disabled" };
+      } else {
+        const assessment = assessSupport(latest.content);
+        if (checkpoint?.status === "active" && checkpoint.tone === "silent" &&
+            assessment.crisisLevel !== CrisisLevel.BLACK) {
+          result = { status: "awaiting-turn" };
+        } else {
+          risk = RISK_LEVEL[assessment.crisisLevel];
+          result = support.observe(assessment, { feedback: requestedFeedback(body.feedback) });
+        }
+      }
+    }
+
+    const next = support.checkpoint();
+    const headers = new Headers({ "cache-control": "no-store", "x-rrt-risk-level": risk });
+    if (next.status !== "idle") {
+      headers.set("x-rrt-session", await sealSession(key, next, Math.max(7_200_000, cooldownMs + 3_600_000)));
+    }
+    headers.set("x-rrt-mode", next.status === "active" ? next.tone : next.status);
+
+    if (!latest || !["idle", "cooldown", "disabled"].includes(result.status)) {
+      return json(supportPayload(result), 200, headers);
+    }
 
     const stream = await env.AI.run(MODEL_ID, {
-      messages: preparedMessages,
+      messages: [{ role: "system", content: SYSTEM_PROMPT }, ...history.slice(-15), latest],
       max_tokens: 900,
       stream: true,
     });
-
-    return new Response(stream as ReadableStream, {
-      headers: {
-        "content-type": "text/event-stream; charset=utf-8",
-        "cache-control": "no-cache",
-        connection: "keep-alive",
-        "x-rrt-risk-level": risk.level,
-      },
-    });
-  } catch (error) {
-    console.error("Error processing RRT chat request:", error);
-    return json({ error: "Failed to process request" }, 500);
+    headers.set("content-type", "text/event-stream; charset=utf-8");
+    return new Response(stream as ReadableStream, { headers });
+  } catch {
+    console.error("RRT chat request failed to complete.");
+    return json({ error: "Failed to process this chat request." }, 500);
   }
 }
 
-async function parseRequestBody(request: Request): Promise<ChatRequestBody> {
+async function parseRequestBody(request: Request): Promise<ChatRequestBody | null> {
   try {
     const body = await request.json();
-    return typeof body === "object" && body !== null ? (body as ChatRequestBody) : {};
+    return typeof body === "object" && body !== null && !Array.isArray(body) ? body as ChatRequestBody : null;
   } catch {
-    return {};
+    return null;
   }
 }
 
 function sanitizeMessages(messages: unknown): ChatMessage[] {
-  if (!Array.isArray(messages)) {
-    return [];
-  }
-
-  return messages
-    .filter(
-      (message): message is ChatMessage =>
-        typeof message === "object" &&
-        message !== null &&
-        "role" in message &&
-        ["system", "user", "assistant"].includes(String(message.role)),
-    )
-    .map((message) => ({
-      role: message.role,
-      content: String(message.content ?? "").slice(0, 4000),
-    }))
-    .slice(-16);
+  if (!Array.isArray(messages)) return [];
+  return messages.slice(-16)
+    .filter((message): message is ChatMessage => message &&
+      (message.role === "user" || message.role === "assistant") && typeof message.content === "string")
+    .map(message => ({ role: message.role, content: message.content.slice(0, 4000) }));
 }
 
-function buildMessages(messages: ChatMessage[], risk: RiskAssessment): ChatMessage[] {
-  const riskInstruction = [
-    `Local pre-check risk level: ${risk.level}.`,
-    risk.indicators.length > 0
-      ? `Observed distress indicators: ${risk.indicators.join(", ")}.`
-      : "No acute distress indicators were observed.",
-    risk.selfHarmRisk
-      ? `Begin with this crisis-safe resource sentence: ${CRISIS_RESOURCE_MESSAGE}`
-      : "Keep the response supportive and consent-led.",
-  ].join(" ");
-
-  const withoutSystem = messages.filter((message) => message.role !== "system");
-  return [
-    { role: "system", content: SYSTEM_PROMPT },
-    { role: "system", content: riskInstruction },
-    ...withoutSystem,
-  ];
+function isChoice(choice: unknown): choice is ActivationChoice {
+  return choice === "supportive" || choice === "silent" || choice === "directive" || choice === "dismiss";
 }
 
-function assessRisk(message: string): RiskAssessment {
-  const indicators: string[] = [];
-  const selfHarmMatches = SELF_HARM_PATTERNS.filter(([pattern]) => pattern.test(message));
-  const selfHarmRisk = selfHarmMatches.length > 0;
-  if (selfHarmRisk) {
-    indicators.push(...selfHarmMatches.map(([, label]) => label));
-  }
-
-  for (const [pattern, label] of HIGH_DISTRESS_PATTERNS) {
-    if (pattern.test(message)) {
-      indicators.push(label);
-    }
-  }
-
-  let level: RiskAssessment["level"] = "stable";
-  if (selfHarmRisk) {
-    level = "critical";
-  } else if (indicators.length >= 2) {
-    level = "high";
-  } else if (indicators.length === 1) {
-    level = "elevated";
-  }
-
-  return { level, indicators, selfHarmRisk };
+function requestedFeedback(value: unknown): FusionTurn["feedback"] {
+  if (value === "helpful" || value === "want-action" || value === "want-presence") return value;
 }
 
-function json(payload: unknown, status = 200): Response {
+function assessSupport(message: string): SupportAssessment {
+  if (SELF_HARM_PATTERNS.some(pattern => pattern.test(message))) {
+    return { crisisLevel: CrisisLevel.BLACK, primaryIndicators: ["SELF_HARM_RISK"] };
+  }
+  const signals = HIGH_DISTRESS_PATTERNS.filter(([pattern]) => pattern.test(message)).map(([, label]) => label);
+  return {
+    crisisLevel: signals.length >= 2 ? CrisisLevel.ORANGE : signals.length === 1 ? CrisisLevel.YELLOW : CrisisLevel.GREEN,
+    primaryIndicators: [...new Set(signals)],
+  };
+}
+
+function validateSupportResponse(reply: FusionResponse, myraFloor: number): boolean {
+  if (!reply.text.trim() || reply.text.length > 480 || reply.weights.myra < myraFloor) return false;
+  if (reply.tone === "silent") {
+    return reply.contributions.length === 1 && reply.contributions[0].persona === "myra" &&
+      reply.text.trim().split(/\s+/).length <= 4;
+  }
+  return reply.contributions.length <= 3 && reply.contributions.some(contribution => contribution.persona === "myra");
+}
+
+function supportPayload(result: OrchestrationResult) {
+  switch (result.status) {
+    case "active":
+      return { status: result.status, text: result.response.text };
+    case "escalation":
+      return { status: result.status, text: CRISIS_RESOURCE_MESSAGE };
+    case "awaiting-consent":
+      return { status: result.status, choices: result.choices };
+    case "cooldown":
+      return { status: result.status, until: result.until };
+    default:
+      return { status: result.status };
+  }
+}
+
+function json(payload: unknown, status = 200, headers = new Headers()): Response {
+  headers.set("content-type", "application/json; charset=utf-8");
+  headers.set("cache-control", "no-store");
   return new Response(JSON.stringify(payload), {
-    status,
-    headers: { "content-type": "application/json" },
+    status, headers,
   });
 }

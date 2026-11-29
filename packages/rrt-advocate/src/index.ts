@@ -9,8 +9,8 @@
  * safety-critical** — the bundled `config/crisis_thresholds.yaml` is a vendored
  * copy of the canonical file and must stay in sync with it.
  *
- * Scope: this package ports the **detection & assessment engine** only. The
- * persona/dialogue/intervention *response* layers remain Python-canonical.
+ * `PersonaOrchestrator` consumes these assessments and produces consent-gated,
+ * validated persona-blended responses for an integrating application.
  *
  * @example
  * ```ts
@@ -35,6 +35,27 @@ export { SentimentLayer, type PolarityAnalyzer } from './sentimentLayer.js';
 export { BehavioralLayer } from './behavioralLayer.js';
 export { CrisisDetector, CrisisIndicators } from './crisisDetector.js';
 export { CrisisAssessor } from './crisisAssessor.js';
+export { createPersonaModelCoach, type PersonaModelDecision, type PersonaModelGuidance } from './modelCoaching.js';
+export {
+  PersonaOrchestrator,
+  type ActivationChoice,
+  type OrchestrationCheckpoint,
+  type OrchestrationOptions,
+  type OrchestrationResult,
+  type SupportAssessment,
+} from './personaOrchestrator.js';
+export type {
+  ActivationTrigger,
+  DistressSignal,
+  FusionResponse,
+  FusionTurn,
+  Persona,
+  PersonaContribution,
+  PersonaPreferences,
+  PersonaWeights,
+  StrategicIntent,
+  SupportTone,
+} from './personaFusion.js';
 
 // Types and enums.
 export {

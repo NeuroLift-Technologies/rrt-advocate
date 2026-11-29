@@ -1,6 +1,9 @@
 export interface Env {
   AI: Ai;
   ASSETS: { fetch: (request: Request) => Promise<Response> };
+  RRT_SESSION_SECRET?: string;
+  RRT_MYRA_FLOOR?: string;
+  RRT_COOLDOWN_SECONDS?: string;
 }
 
 export interface ChatMessage {
@@ -9,13 +12,13 @@ export interface ChatMessage {
 }
 
 export interface ChatRequestBody {
-  messages?: ChatMessage[];
+  hostedConsent?: unknown;
+  action?: unknown;
+  choice?: unknown;
+  feedback?: unknown;
+  session?: unknown;
+  message?: unknown;
+  messages?: unknown;
 }
 
-export type RiskLevel = "stable" | "elevated" | "high" | "critical";
-
-export interface RiskAssessment {
-  level: RiskLevel;
-  indicators: string[];
-  selfHarmRisk: boolean;
-}
+export type RiskLevel = "stable" | "elevated" | "high" | "critical" | "off";
