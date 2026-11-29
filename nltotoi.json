@@ -2,10 +2,10 @@
   "nltotoi_version": "1.0.2",
   "document_id": "ORG-DEV-OTOI-1.0.2",
   "repository": {
-    "name": "NeuroLift-Technologies/.github-private",
-    "purpose": "Internal coding agent governance — TOI-OTOI operational contracts",
+    "name": "NeuroLift-Technologies/rrt-advocate",
+    "purpose": "RRT Advocate: crisis detection library (CDE) and five-persona burnout support system (RRTA)",
     "mode": "production",
-    "visibility": "private",
+    "visibility": "public",
     "audience": "internal-coding-agents"
   },
   "canonical_contract": "NLT-DEV-OTOI.md",
@@ -51,6 +51,6 @@
   "metadata": {
     "created": "2026-03-31",
     "version": "1.0.2",
-    "last_updated": "2026-06-01"
+    "last_updated": "2026-11-28"
   }
 }
