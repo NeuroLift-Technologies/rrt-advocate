@@ -44,6 +44,8 @@ This is not a resource list. This is not a hotline redirect. This is **active cr
 
 **Detection → Assessment → Consent → Orchestration → Persona Fusion → Unified Support**
 
+Descriptions of detection, activation, intervention, and fusion behavior throughout this README describe the **specified design** of the complete system, not currently deployed behavior. See [Implementation Status](#implementation-status) for what is actually shipped.
+
 ---
 
 ## Solidarity Framework Position
@@ -59,7 +61,9 @@ The RRT AIdvocAIte is one of four components in the Solidarity Framework:
 | Deployment | **ASFDK** | Framework integration and deployment (packages the pillars) |
 | Runtime | **Harness** | Runtime enforcement boundary |
 
-The RRT AIdvocAIte is the **runtime enforcement layer** of TOI-OTOI — it ensures that when a user is most vulnerable, the system responds with protection, not indifference.
+The four components TOI, OTOI, RRT AIdvocAIte, and Sleepwalker are the framework's pillars. ASFDK and Harness are deployment and runtime infrastructure, not pillars.
+
+The RRT AIdvocAIte is the **acute-distress protective layer** operating within that governed architecture — it ensures that when a user is most vulnerable, the system responds with protection, not indifference. It is not an enforcement layer of TOI or OTOI; enforcement belongs to OTOI and the Harness.
 
 **Responsibility boundary:** TOI is the user's authored preference layer; OTOI is its operational interpretation and enforcement; the Harness is the runtime enforcement boundary. The RRT AIdvocAIte does not assume OTOI or Harness responsibilities — it operates within them. Planned integration: an `RRTPrecheckResult` contract will let ASFDK-deployed agents consult this protective layer before proceeding; no such contract is implemented yet.
 
@@ -342,6 +346,15 @@ This section separates design from reality. Functionality is claimed only at the
 - **Implemented (historical, not shipped):** the persona-era Python implementation of the fusion engine, orchestration, and activation tree, merged 2026-04-21 (PR #10), retired from main 2026-07-31 (PR #45), recoverable from Git history (commits `d6b743f1`, `61aea8c9`).
 - **Demonstration (framing, not mechanism):** the Cloudflare Worker chat presents the five personas as system-prompt framing over Workers AI with a keyword-level pre-check and risk header. It does not run the canonical fusion engine.
 - **Production Ready:** none. All published surfaces carry the prototype disclaimer above.
+
+**Package Quick Start (detection component only):**
+
+```bash
+npm install @neurolift-technologies/rrt-advocate   # TypeScript CDE
+pip install rrt-advocate                           # Python CDE
+```
+
+These packages expose the CDE detection and assessment APIs only; see each package's README for usage. The five-persona support system is not yet in these packages.
 
 **Restoration workstream:** [issue #55](https://github.com/NeuroLift-Technologies/rrt-advocate/issues/55) tracks the phased restoration of the Persona Fusion Engine as the working mechanism, with the CDE as its sensor.
 
