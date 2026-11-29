@@ -80,15 +80,15 @@ User configuration: default tone, custom button labels, and the ability to disab
 | Component | Status |
 |---|---|
 | Crisis Detection Engine | Shipped: npm and PyPI detection libraries (assessment only) |
-| Worker demo | Shipped: persona prompt framing over Workers AI; does not run the fusion engine |
+| Worker demo | Phase 3 source integrates the fusion engine using hosted keyword assessments. Ordinary chat uses Workers AI and support uses validated templates. |
 | Orchestration System + Persona Fusion Engine | Phase 2 TypeScript prototype consumes the CDE assessment and combines weighted dialogue fragments. The historical Python implementation is recoverable from commits `d6b743f1` and `61aea8c9`. |
-| Activation dialogue, Silent Mode, user configuration | TypeScript prototype exposes consent choices, Silent Mode, dismissal cooldown, and persona preferences. Worker UI integration is Phase 3. |
+| Activation dialogue, Silent Mode, user configuration | The Worker UI exposes consent choices, Silent Mode, dismissal cooldown, and opt-out. The TypeScript prototype also accepts persona preferences. |
 
 ## 8. Restoration Roadmap
 
 1. Recover the persona-era Python tree from Git history and [audit it against this specification](persona-restoration-audit.md).
 2. Port the Orchestration System and Persona Fusion Engine to TypeScript with the CDE as its input sensor. Verify that a separate output-validation step checks the final response before delivery.
-3. Wire the Worker demo to consume the fusion engine so the demo demonstrates the mechanism, not the framing.
+3. Wire the [Worker demo](rrt-aidvocaite-worker.md) to the fusion engine, show hosted-processing disclosure, and let the user choose how to proceed.
 4. Integrate with ASFDK through the planned RRTPrecheckResult contract so framework-deployed agents consult the protective layer.
 5. Test against crisis simulation scenarios; pass nlt-redteam adversarial review; publish with prototype disclaimers intact.
 

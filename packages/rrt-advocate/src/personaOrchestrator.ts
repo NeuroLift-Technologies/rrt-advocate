@@ -2,6 +2,7 @@ import {
   assessmentSignal,
   buildFusionResponse,
   type ActivationTrigger,
+  type BlendState,
   type FusionResponse,
   type FusionTurn,
   type PersonaPreferences,
@@ -10,6 +11,7 @@ import {
 import { CrisisLevel, type CrisisAssessment } from './types.js';
 
 export type ActivationChoice = SupportTone | 'dismiss';
+export type SupportAssessment = Pick<CrisisAssessment, 'crisisLevel' | 'primaryIndicators'>;
 
 const CHOICES: readonly ActivationChoice[] = Object.freeze(['supportive', 'silent', 'directive', 'dismiss']);
 const ACTIVATING_LEVELS = [CrisisLevel.YELLOW, CrisisLevel.ORANGE, CrisisLevel.RED];
@@ -41,10 +43,10 @@ type ActiveSession = {
   status: 'active';
   trigger: ActivationTrigger;
   tone: SupportTone;
-  previous?: FusionResponse;
+  previous?: BlendState;
 };
 
-type Session =
+export type OrchestrationCheckpoint =
   | { status: 'idle' }
   | { status: 'disabled' }
   | { status: 'awaiting-consent'; trigger: ActivationTrigger }
@@ -53,14 +55,15 @@ type Session =
 
 /** Keep one orchestrator per conversation and call it once for each ordered turn. */
 export class PersonaOrchestrator {
-  private session: Session;
+  private session: OrchestrationCheckpoint;
   private readonly preferences: PersonaPreferences;
   private readonly myraFloor: number;
   private readonly cooldownMs: number;
   private readonly validateResponse: OrchestrationOptions['validateResponse'];
   private readonly now: () => number;
 
-  constructor(options: OrchestrationOptions) {
+  /** A checkpoint must come from a trusted, authenticated session store. */
+  constructor(options: OrchestrationOptions, checkpoint?: OrchestrationCheckpoint) {
     if (!Number.isFinite(options.myraFloor) || options.myraFloor <= 0 || options.myraFloor > 1) {
       throw new RangeError('The Myra floor must be greater than 0 and at most 1.');
     }
@@ -77,7 +80,9 @@ export class PersonaOrchestrator {
     if (options.enabled !== false && this.preferences.excludedPersonas?.includes('myra')) {
       throw new RangeError('Excluding Myra conflicts with the safety floor. Disable support to opt out.');
     }
-    this.session = options.enabled === false ? { status: 'disabled' } : { status: 'idle' };
+    this.session = options.enabled === false
+      ? { status: 'disabled' }
+      : checkpoint ? structuredClone(checkpoint) : { status: 'idle' };
     this.myraFloor = options.myraFloor;
     this.cooldownMs = options.cooldownMs;
     this.validateResponse = options.validateResponse;
@@ -85,7 +90,7 @@ export class PersonaOrchestrator {
   }
 
   /** Consume a CDE assessment. Emergency classifications are exposed to the host. */
-  observe(assessment: CrisisAssessment, turn: FusionTurn = {}): OrchestrationResult {
+  observe(assessment: SupportAssessment, turn: FusionTurn = {}): OrchestrationResult {
     const current = this.currentSession();
     if (current.status === 'disabled') return { status: 'disabled' };
 
@@ -133,7 +138,12 @@ export class PersonaOrchestrator {
     this.session = { status: 'disabled' };
   }
 
-  private currentSession(): Session {
+  /** Returns a detached session snapshot with weights and choices, without response text. */
+  checkpoint(): OrchestrationCheckpoint {
+    return structuredClone(this.currentSession());
+  }
+
+  private currentSession(): OrchestrationCheckpoint {
     if (this.session.status === 'cooldown' && this.now() >= this.session.until) {
       this.session = { status: 'idle' };
     }
@@ -147,7 +157,7 @@ export class PersonaOrchestrator {
     } catch {
       return { status: 'response-rejected' };
     }
-    this.session = { ...active, previous: response };
+    this.session = { ...active, previous: { weights: response.weights, contributions: response.contributions } };
     return { status: 'active', response };
   }
 }

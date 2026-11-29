@@ -296,7 +296,7 @@ This report exists to:
 - **Data minimization.** Share only the inputs required for each processing step. Define retention and deletion for each deployment.
 - **User-controlled sharing and opt-in recovery tracking.** Encrypted crisis logs with user-controlled keys are part of the design. Recovery tracking requires explicit consent.
 
-The published CDE libraries can assess inputs locally. The hosted Cloudflare Worker demo sends submitted chat messages to Workers AI to generate replies. See [Implementation Status](#implementation-status).
+The published CDE libraries can assess inputs locally. The hosted Cloudflare Worker demo discloses its processing before chat begins. Ordinary chat uses Workers AI and its own recent history. The Worker generates consented support replies from fusion templates. See [Worker setup and data handling](docs/rrt-aidvocaite-worker.md).
 
 ---
 
@@ -343,7 +343,7 @@ This section separates design from reality. Functionality is claimed only at the
 - **Implemented and Validated (shipped):** the 3-layer Crisis Detection Engine as detection-and-assessment libraries (npm and PyPI 0.1.1, with tests). The packages perform detection and assessment only; they do not generate responses, interventions, or persona-blended output.
 - **Implemented (historical, not shipped):** the persona-era Python implementation of the fusion engine, orchestration, and activation tree, merged 2026-04-21 (PR #10), retired from main 2026-07-31 (PR #45), recoverable from Git history (commits `d6b743f1`, `61aea8c9`).
 - **Implemented (Phase 2 prototype in this source tree):** the TypeScript `PersonaOrchestrator` consumes `CrisisAssessment`, offers consent choices, and produces a validated template blend with a configured Myra floor and dismissal cooldown. See the [package integration guide](packages/rrt-advocate/README.md#persona-orchestration-in-this-source-tree).
-- **Demonstration (framing, not mechanism):** the Cloudflare Worker chat presents the five personas as system-prompt framing over Workers AI with a keyword-level pre-check and risk header. It does not run the canonical fusion engine.
+- **Demonstration (Phase 3 in this source tree):** the Worker feeds its keyword pre-check into the TypeScript fusion engine. The UI offers hosted-processing consent, four support choices, Silent Mode, and dismissal. Ordinary chat streams through Workers AI. See the [Worker integration guide](docs/rrt-aidvocaite-worker.md).
 - **Production Ready:** none. All published surfaces carry the prototype disclaimer above.
 
 **Package Quick Start (detection component only):**

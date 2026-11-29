@@ -38,8 +38,10 @@ export { CrisisAssessor } from './crisisAssessor.js';
 export {
   PersonaOrchestrator,
   type ActivationChoice,
+  type OrchestrationCheckpoint,
   type OrchestrationOptions,
   type OrchestrationResult,
+  type SupportAssessment,
 } from './personaOrchestrator.js';
 export type {
   ActivationTrigger,

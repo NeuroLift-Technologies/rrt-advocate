@@ -61,6 +61,8 @@ export interface FusionResponse {
   readonly contributions: readonly PersonaContribution[];
 }
 
+export type BlendState = Pick<FusionResponse, 'weights' | 'contributions'>;
+
 // The historical distress-choice vectors are the starting point for this port.
 const BASELINES: Record<ActivationTrigger, PersonaWeights> = {
   general: { ash: 0.25, sol: 0.15, echo: 0.25, kai: 0.10, myra: 0.25 },
@@ -91,7 +93,7 @@ const SIGNALS = new Map<string, DistressSignal>([
   ['behavioral_shutdown_signal', 'shutdown'],
 ]);
 
-export function assessmentSignal(assessment: CrisisAssessment): DistressSignal | undefined {
+export function assessmentSignal(assessment: Pick<CrisisAssessment, 'primaryIndicators'>): DistressSignal | undefined {
   for (const indicator of assessment.primaryIndicators) {
     const signal = SIGNALS.get(indicator);
     if (signal) return signal;
@@ -117,7 +119,7 @@ function normalizeWithFloor(scores: PersonaWeights, floor: number): PersonaWeigh
   };
 }
 
-function feedbackBias(feedback: FusionTurn['feedback'], previous?: FusionResponse): Partial<PersonaWeights> {
+function feedbackBias(feedback: FusionTurn['feedback'], previous?: BlendState): Partial<PersonaWeights> {
   if (feedback === 'want-action') return { sol: 0.75, kai: 0.12 };
   if (feedback === 'want-presence') return { ash: 0.50, myra: 0.50 };
   if (feedback === 'helpful' && previous) {
@@ -134,7 +136,7 @@ export function buildFusionResponse(
   turn: FusionTurn,
   preferences: PersonaPreferences,
   myraFloor: number,
-  previous?: FusionResponse,
+  previous?: BlendState,
 ): FusionResponse {
   const scores = { ...(trigger === 'self-blame' ? SELF_BLAME_TRIGGER : BASELINES[trigger]) };
   if (tone === 'silent') {

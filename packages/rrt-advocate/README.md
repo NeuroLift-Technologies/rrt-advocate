@@ -96,6 +96,8 @@ Render the offered choices when `observe()` returns `awaiting-consent`. Call `ch
 
 The prototype uses the CDE's existing elevated, high, and critical classifications to offer consent. An emergency classification returns `escalation` for the host's emergency policy and preserves any ongoing cooldown. Dismissal clears the active blend and suppresses ordinary prompts for the configured interval. Silent Mode returns a brief Myra-only response.
 
+The Worker passes the severity and indicator fields required by `SupportAssessment`. The full `CrisisAssessment` is also accepted. Hosts can resume a conversation from `checkpoint()` using the constructor's second argument. Checkpoints include consent state and prior weights, and must be authenticated before restoration across a trust boundary.
+
 ## Privacy
 
 The bundled pipeline runs in the calling process. The behavioral layer stores message timing, length, and HMAC-hashed word tokens. The orchestration session keeps the active trigger, tone, and last accepted blend in memory. Applications are responsible for disclosing any hosted processing and honoring consent and sharing choices.

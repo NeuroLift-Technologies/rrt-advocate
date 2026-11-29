@@ -122,6 +122,54 @@
         white-space: pre-wrap;
       }
 
+      .message p { margin: 0; }
+
+      .panel {
+        margin: 0 20px 14px;
+        padding: 16px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--panel);
+      }
+
+      .panel h2 { margin: 0 0 6px; font-size: 1rem; }
+      .panel p { margin: 0 0 12px; line-height: 1.5; }
+
+      .actions, .chat-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .chat-actions { padding: 0 20px 14px; }
+      .actions button, .chat-actions button { padding: 10px 12px; }
+
+      button.secondary {
+        border: 1px solid var(--line);
+        background: var(--panel);
+        color: var(--ink);
+      }
+
+      button.secondary:hover:not(:disabled) { background: var(--assistant); }
+      button:focus-visible, a:focus-visible, textarea:focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 2px;
+      }
+
+      .quiet-panel {
+        display: grid;
+        flex: 1;
+        align-content: center;
+        justify-items: center;
+        gap: 12px;
+        padding: 32px 20px;
+        text-align: center;
+      }
+
+      .quiet-panel p { margin: 0; }
+      .error { margin: 0 20px 14px; color: var(--critical); }
+      [hidden] { display: none !important; }
+
       .user-message {
         margin-left: auto;
         background: var(--user);
@@ -215,19 +263,43 @@
           <div class="persona"><span class="dot"></span><span>Kai</span></div>
           <div class="persona"><span class="dot"></span><span>Myra</span></div>
         </div>
+        <p class="tagline">Experimental support. <a href="https://findahelpline.com/">Find human support</a>.</p>
       </aside>
       <section class="chat-shell" aria-label="RRT AIdvocAIte chat">
         <div class="status-bar">
           <span>Protective Layer</span>
-          <span id="risk-status" class="status-pill" role="status" aria-live="polite" aria-atomic="true">local pre-check: stable</span>
+          <span id="risk-status" class="status-pill" role="status" aria-live="polite" aria-atomic="true">No keyword check yet</span>
         </div>
-        <div id="chat-messages" role="log" aria-live="polite" aria-relevant="additions text">
-          <div class="message assistant-message">I'm here. We can go slow. Tell me what is happening, and I will meet you where you are.</div>
+        <div id="chat-messages" role="log" aria-live="polite" aria-relevant="additions text" hidden></div>
+        <section id="hosted-notice" class="panel" aria-labelledby="hosted-title">
+          <h2 id="hosted-title">Before you start</h2>
+          <p>Your messages go to a hosted Cloudflare Worker. While support prompts are on, the Worker checks your new message for keywords. Ordinary chat and its recent history go to Cloudflare Workers AI. The Worker creates support replies from templates. You can end the chat and clear this tab at any time.</p>
+          <div class="actions"><button id="start-chat" type="button">Start hosted chat</button></div>
+        </section>
+        <section id="support-choices" class="panel" aria-labelledby="support-title" hidden>
+          <h2 id="support-title">Would you like some support?</h2>
+          <p>Choose what feels right. You can keep chatting as usual.</p>
+          <div class="actions">
+            <button type="button" data-choice="supportive">Just be here with me</button>
+            <button type="button" data-choice="silent">Words are too much</button>
+            <button type="button" data-choice="directive">Help me get unstuck</button>
+            <button type="button" data-choice="dismiss" class="secondary">I’m okay, thanks</button>
+          </div>
+        </section>
+        <section id="quiet-panel" class="quiet-panel" aria-label="Silent Mode" hidden>
+          <p id="quiet-text" role="status" aria-live="polite"></p>
+          <div class="actions"><button type="button" data-choice="dismiss" class="secondary">End Silent Mode</button></div>
+        </section>
+        <p id="chat-error" class="error" role="alert" hidden></p>
+        <div id="chat-actions" class="chat-actions" hidden>
+          <button id="end-support" type="button" data-choice="dismiss" class="secondary" hidden>End support</button>
+          <button id="disable-support" type="button" class="secondary">Turn off support prompts</button>
+          <button id="end-chat" type="button" class="secondary">End chat and clear this tab</button>
         </div>
-        <div class="input-row">
-          <textarea id="user-input" aria-label="Describe what is happening" rows="1" placeholder="Type what is happening..."></textarea>
-          <button id="send-button">Send</button>
-        </div>
+        <form id="composer" class="input-row" hidden>
+          <textarea id="user-input" aria-label="Message" rows="1" maxlength="4000" placeholder="Write a message…"></textarea>
+          <button id="send-button" type="submit">Send</button>
+        </form>
       </section>
     </main>
     <script src="chat.js"></script>
