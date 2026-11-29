@@ -1,5 +1,4 @@
-import type { Persona, StrategicIntent, SupportTone } from './personaFusion.js';
-import { KeywordSemanticField } from './types.js';
+import type { FusionTurn, Persona, StrategicIntent, SupportTone } from './personaFusion.js';
 import {
   PersonaOrchestrator,
   type ActivationChoice,
@@ -51,13 +50,7 @@ function modelDecision(result: OrchestrationResult): PersonaModelDecision {
 export function createPersonaModelCoach(options: OrchestrationOptions) {
   const session = new PersonaOrchestrator(options);
   return {
-    observe(assessment: SupportAssessment) {
-      // SDL lists all matched fields. Shutdown takes precedence over task scaffolding.
-      const prioritized = assessment.primaryIndicators.includes(KeywordSemanticField.SHUTDOWN)
-        ? { ...assessment, primaryIndicators: [KeywordSemanticField.SHUTDOWN] }
-        : assessment;
-      return modelDecision(session.observe(prioritized));
-    },
+    observe: (assessment: SupportAssessment, turn?: FusionTurn) => modelDecision(session.observe(assessment, turn)),
     choose: (choice: ActivationChoice) => modelDecision(session.choose(choice)),
     disable: () => session.disable(),
     suspend: () => session.suspend(),

@@ -143,4 +143,6 @@ For a critical classification, the Worker returns the existing crisis-resource c
 
 The hosted Worker uses a keyword pre-check to feed the TypeScript fusion mechanism. The Worker validates the final template response for length, the configured Myra minimum, and Silent Mode constraints. Ordinary model chat is a separate surface. See the [Persona System Specification](PERSONA_SYSTEM.md) for the broader design and deployment-specific privacy requirements.
 
+When a client sends a message during Silent Mode with hosted consent and detection enabled, explicit immediate-danger signals reach the critical response before ordinary replies are suppressed. An opted-out session skips the pre-check.
+
 The Worker pre-check is a lightweight route-level signal for response framing. Do not treat it as a replacement for `config/crisis_thresholds.yaml`, the Python CDE, or the package-local CDE library. Changes to crisis detection thresholds, persona blending, or safety-critical intervention behavior require escalation under the repository governance rules.

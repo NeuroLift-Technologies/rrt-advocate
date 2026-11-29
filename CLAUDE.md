@@ -1,16 +1,16 @@
 # CLAUDE.md — AI Assistant Guide for `rrt-advocate`
 
 **Repository**: NeuroLift-Technologies/rrt-advocate
-**Purpose**: Rapid Response Team Advocate — Crisis intervention and immediate ADHD support agent within the NeuroLift HAIEF Solidarity Framework
+**Purpose**: RRT AIdvocAIte, the Real-Time Crisis Intervention & Protective Layer of the Solidarity Framework
 **Governance Standard**: ORG-DEV-OTOI-1.0.2
-**Last Updated**: 2026-06-17
+**Last Updated**: 2026-11-29
 **Intended Audience**: Claude, Claude Code, Copilot, Cursor, Gemini, and all AI coding agents
 
 ---
 
 ## EXECUTIVE SUMMARY
 
-You are working in the **rrt-advocate** repository. This agent is the **Protective Layer** of the NeuroLift Human-AI ElevAItion Foundation (HAIEF) Solidarity Framework. It handles acute crisis intervention, immediate ADHD support, and rapid-response emotional scaffolding for neurodivergent users.
+You are working in the **rrt-advocate** repository. RRTA provides acute distress support for anyone experiencing burnout, overwhelm, shutdown, task paralysis, or spiraling. Its five personas originated in neurodivergent burnout research. They support the person directly and coach the host AI on proposed plans and replies through ASFDK.
 
 **This is a safety-critical system.** Crisis intervention logic must never be modified without explicit approval from Joshua W. Dorsey, Sr.
 
@@ -70,9 +70,9 @@ and governance paths.
 
 1. **User Safety First** — Crisis intervention logic is safety-critical; no unilateral changes
 2. **Shame-Resistant Design** — No language that implies failure or blame
-3. **Privacy-First** — User data stays local; no external transmission without consent
+3. **Privacy-First** — Disclose where processing runs and honor consent before transmitting user data
 4. **User Agency** — The user is always in control; AI supports, never overrides
-5. **Neurodivergent-by-Design** — Built for ADHD and neurodivergent cognitive profiles
+5. **Neurodivergent-by-Design** — Grounded in neurodivergent experiences and available to anyone who needs support
 
 ---
 

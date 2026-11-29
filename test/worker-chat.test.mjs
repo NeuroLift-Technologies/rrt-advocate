@@ -138,13 +138,31 @@ test('keeps a dismissed prompt closed until the configured cooldown elapses', as
   assert.equal((await next.json()).status, 'awaiting-consent');
 });
 
+test('routes an emergency from Silent Mode only within the authorized processing boundary', async () => {
+  const { send, modelRequests } = setup();
+  const pending = await offer(send);
+  const quiet = await send({ action: 'choice', choice: 'silent', session: pending });
+  const session = quiet.headers.get('x-rrt-session');
+  const submitted = { message: 'I am not safe.', session };
+  const denied = await send(submitted, false);
+  assert.equal(denied.status, 403);
+  assert.equal(denied.headers.get('x-rrt-risk-level'), null);
+  const emergency = await send(submitted);
+  assert.equal(emergency.headers.get('x-rrt-risk-level'), 'critical');
+  assert.equal(emergency.headers.get('x-rrt-mode'), 'idle');
+  const result = await emergency.json();
+  assert.equal(result.status, 'escalation');
+  assert.match(result.text, /local emergency services/);
+  assert.deepEqual(modelRequests, []);
+});
+
 test('continues ordinary chat without a keyword check after support opt-out', async () => {
   const { send, modelRequests } = setup();
   const pending = await offer(send);
   const optOut = await send({ action: 'disable', session: pending });
   assert.deepEqual(await optOut.json(), { status: 'disabled' });
   const session = optOut.headers.get('x-rrt-session');
-  const next = await send({ message: 'I feel overwhelmed.', session });
+  const next = await send({ message: 'I am not safe.', session });
   assert.equal(next.headers.get('x-rrt-risk-level'), 'off');
   assert.equal(next.headers.get('x-rrt-mode'), 'disabled');
   assert.match(await next.text(), /Model chat/);

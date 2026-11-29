@@ -99,15 +99,20 @@ export class PersonaOrchestrator {
       return { status: 'escalation', level: CrisisLevel.BLACK };
     }
     if (current.status === 'cooldown') return { ...current };
-    if (current.status === 'awaiting-consent') return { ...current, choices: CHOICES };
-
     const signal = assessmentSignal(assessment);
+    const state = signal === 'shutdown' ? signal : turn.state ?? signal;
+    if (current.status === 'awaiting-consent') {
+      const pending = state === 'shutdown' ? { ...current, trigger: state } : current;
+      this.session = pending;
+      return { ...pending, choices: CHOICES };
+    }
+
     if (current.status === 'active') {
-      return this.respond(current, { state: turn.state ?? signal, feedback: turn.feedback });
+      return this.respond(current, { state, feedback: turn.feedback });
     }
     if (!ACTIVATING_LEVELS.includes(assessment.crisisLevel)) return { status: 'idle' };
 
-    const pending = { status: 'awaiting-consent', trigger: signal ?? 'general' } as const;
+    const pending = { status: 'awaiting-consent', trigger: state ?? 'general' } as const;
     this.session = pending;
     return { ...pending, choices: CHOICES };
   }

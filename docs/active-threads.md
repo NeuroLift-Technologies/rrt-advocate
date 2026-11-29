@@ -12,10 +12,10 @@
 
 | Thread ID | Description | Agent | Branch | Status | Started |
 |---|---|---|---|---|---|
-| THREAD-010 | [Issue #55](https://github.com/NeuroLift-Technologies/rrt-advocate/issues/55) Phase 1 recovery and audit | Codex | `codex/issue-55-phase-1` | Recovery and audit complete on local branch. Awaiting review. | 2026-11-28 |
-| THREAD-011 | [Issue #55](https://github.com/NeuroLift-Technologies/rrt-advocate/issues/55) Phase 2 TypeScript orchestration and fusion | Codex | `codex/issue-55-phase-2` | Local implementation awaiting review | 2026-11-28 |
-| THREAD-012 | [Issue #55](https://github.com/NeuroLift-Technologies/rrt-advocate/issues/55) Phase 3 Worker and consent UI integration | Codex | `codex/issue-55-phase-3` | Local implementation awaiting review | 2026-11-29 |
-| THREAD-013 | [Issue #55](https://github.com/NeuroLift-Technologies/rrt-advocate/issues/55) Phase 4 ASFDK model coaching and SDL routing | Codex | `codex/issue-55-phase-4` | Local preview awaiting review | 2026-11-29 |
+| THREAD-010 | [Issue #55](https://github.com/NeuroLift-Technologies/rrt-advocate/issues/55) Phase 1 recovery and audit | Codex | `codex/issue-55-phase-1` | Included in [PR #56](https://github.com/NeuroLift-Technologies/rrt-advocate/pull/56) | 2026-11-28 |
+| THREAD-011 | [Issue #55](https://github.com/NeuroLift-Technologies/rrt-advocate/issues/55) Phase 2 TypeScript orchestration and fusion | Codex | `codex/issue-55-phase-2` | Included in PR #56 | 2026-11-28 |
+| THREAD-012 | [Issue #55](https://github.com/NeuroLift-Technologies/rrt-advocate/issues/55) Phase 3 Worker and consent UI integration | Codex | `codex/issue-55-phase-3` | Included in PR #56 | 2026-11-29 |
+| THREAD-013 | [Issue #55](https://github.com/NeuroLift-Technologies/rrt-advocate/issues/55) Phase 4 ASFDK model coaching and SDL routing | Codex | `codex/issue-55-phase-4` | Review follow-up in PR #56 and [ASFDK #45](https://github.com/NeuroLift-Technologies/asfdk/pull/45) | 2026-11-29 |
 
 ---
 
@@ -23,9 +23,9 @@
 
 | PR | Title | Agent | Status | Notes |
 |---|---|---|---|---|
-| — | — | — | — | No open architecture or restoration PR. |
+| [#56](https://github.com/NeuroLift-Technologies/rrt-advocate/pull/56) | Restore persona fusion and add Phase 4 model coaching | Codex | Review follow-up | Source merge requires Joshua's approval. [Escalation #57](https://github.com/NeuroLift-Technologies/rrt-advocate/issues/57) tracks the separate production clearance. |
 
-> **Architectural PRs #7–#10** (crisis-intervention protective layer) are all resolved: **#10 ✅ merged** (2026-04-21); **#7, #8, #9 ❌ closed** (superseded). No architectural PRs are currently pending review. Per OTOI Section 8, any future architectural change still requires Joshua W. Dorsey, Sr.'s explicit approval before merge.
+> **Architectural PRs #7–#10** (crisis-intervention protective layer) are all resolved: **#10 ✅ merged** (2026-04-21); **#7, #8, #9 ❌ closed** (superseded). Per OTOI Section 8, architectural changes require Joshua W. Dorsey, Sr.'s explicit approval before merge.
 
 ---
 

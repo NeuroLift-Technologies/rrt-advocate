@@ -18,7 +18,7 @@ The complete system described in this README is specified, not yet shipped; see 
 
 ## Local Development (Repository Snapshot)
 
-The currently validated test suite is the TypeScript package's: `cd packages/rrt-advocate && npm test`. Run it from a Node toolchain.
+From the repository root, run `npm install` and `npm test` for the Worker request tests. In `packages/rrt-advocate`, run `npm ci`, `npm test`, and `npm run build` for the TypeScript package.
 
 The historical Python snapshot instructions below refer to the persona-era tree (recoverable from Git history); on the current main they match no test files, so `pytest` exits without running tests. The Python package (`src/rrt_advocate/`) has no test suite on main yet; one is tracked in [issue #55](https://github.com/NeuroLift-Technologies/rrt-advocate/issues/55).
 
@@ -36,11 +36,9 @@ Project tooling defaults are defined in `pyproject.toml`.
 
 ## What This Is
 
-The RRT (Rapid Response Team) AIdvocAIte is the **Protective Layer** of the [Solidarity Framework](https://github.com/NeuroLift-Technologies) — a real-time crisis intervention system that detects when a user enters a state of burnout, distress, or emotional collapse and **actively intervenes** through a coordinated team of five specialized AI personas.
+RRT AIdvocAIte (RRTA) is the **Real-Time Crisis Intervention & Protective Layer of the Solidarity Framework**. It grew out of neurodivergent burnout research and supports anyone experiencing burnout, overwhelm, shutdown, task paralysis, or spiraling. Ash, Sol, Echo, Kai, and Myra each address a distinct burnout experience.
 
-This is not a resource list. This is not a hotline redirect. This is **active crisis management** — the system detects the threshold, takes over the AI interface, and provides immediate, personalized intervention until the user stabilizes.
-
-**Identity, plainly:** the RRT AIdvocAIte is the complete five-persona burnout support system (Ash, Sol, Echo, Kai, Myra). That is the product. The Solidarity Framework is its operating context, not its identity. The published Crisis Detection Engine packages are its **detection component**, not the complete product. The system's intended sequence:
+RRTA provides direct support with consent. Through ASFDK, it also coaches the AI on a proposed plan or reply before the host acts on it. The Crisis Detection Engine supplies assessment signals to the five-persona system.
 
 **Detection → Assessment → Consent → Orchestration → Persona Fusion → Unified Support**
 

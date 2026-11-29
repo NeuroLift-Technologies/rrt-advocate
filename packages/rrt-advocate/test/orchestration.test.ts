@@ -84,6 +84,21 @@ describe('RRTA model coaching', () => {
     }
   });
 
+  it('accepts structured feedback and lets shutdown supersede an active task blend', () => {
+    const coach = createPersonaModelCoach({ myraFloor: 0.1, cooldownMs: 60_000, validateResponse: () => true });
+    coach.observe(assessment(['task_avoidance']));
+    coach.choose('supportive');
+    const action = coach.observe(assessment([], CrisisLevel.GREEN), { state: 'task-stuck', feedback: 'want-action' });
+    if (action.status !== 'coaching') throw new Error('Expected task coaching.');
+    expect(action.guidance.cues[0].persona).toBe('sol');
+    const shutdown = coach.observe(assessment(['task_avoidance', 'behavioral_shutdown_signal']), {
+      state: 'task-stuck', feedback: 'want-action',
+    });
+    if (shutdown.status !== 'coaching') throw new Error('Expected shutdown coaching.');
+    expect(shutdown.guidance.cues[0].persona).toBe('myra');
+    expect(shutdown.guidance.cues.map(cue => cue.persona)).not.toContain('sol');
+  });
+
   it('withholds guidance when the blend fails validation', () => {
     const coach = createPersonaModelCoach({ myraFloor: 0.1, cooldownMs: 60_000, validateResponse: () => false });
     coach.observe(assessment());
@@ -145,16 +160,51 @@ describe('PersonaOrchestrator', () => {
       .toBeGreaterThan(response(neutral.choose('supportive')).weights.echo);
   });
 
-  it('starts a negative self-talk trigger with Echo and Kai contributions', () => {
+  it('keeps Ash alongside Echo and includes Myra even when Kai has a higher score', () => {
     const advocate = session();
     expect(advocate.observe(assessment(['negative_self_talk'])))
       .toMatchObject({ trigger: 'self-blame' });
     const blend = response(advocate.choose('supportive'));
-    expect(blend.contributions[0]).toMatchObject({ persona: 'echo', intent: 'soften-self-blame' });
+    expect(blend.weights.ash).toBeCloseTo(blend.weights.echo);
+    expect(blend.weights.kai).toBeGreaterThan(blend.weights.myra);
+    expect(blend.contributions.map(contribution => contribution.persona)).toEqual(['ash', 'echo', 'myra']);
     expect(blend.contributions).toContainEqual(expect.objectContaining({
-      persona: 'kai',
-      intent: 'offer-a-way-out-of-the-loop',
+      persona: 'echo',
+      intent: 'soften-self-blame',
     }));
+  });
+
+  it('validates first contact before bringing in Sol even after a directive choice', () => {
+    const validateResponse = vi.fn().mockReturnValueOnce(false).mockReturnValue(true);
+    const advocate = session({ validateResponse });
+    const task = assessment(['task_avoidance']);
+    advocate.observe(task);
+    expect(advocate.choose('directive')).toEqual({ status: 'response-rejected' });
+    const first = response(advocate.observe(task, { feedback: 'want-action' }));
+    expect(first.contributions[0]).toMatchObject({ persona: 'ash', intent: 'validate-exhaustion' });
+    expect(first.weights.sol).toBe(0);
+    const followUp = response(advocate.observe(task, { feedback: 'want-action' }));
+    expect(followUp.contributions[0]).toMatchObject({ persona: 'sol', intent: 'offer-a-small-step' });
+  });
+
+  it('refreshes a pending task prompt when shutdown appears without granting consent', () => {
+    const validateResponse = vi.fn(() => true);
+    const advocate = session({ validateResponse });
+    expect(advocate.observe(assessment(['task_avoidance']))).toMatchObject({ trigger: 'task-stuck' });
+    expect(advocate.observe(assessment(['task_avoidance', 'shutdown']))).toEqual({
+      status: 'awaiting-consent', trigger: 'shutdown', choices: ['supportive', 'silent', 'directive', 'dismiss'],
+    });
+    expect(validateResponse).not.toHaveBeenCalled();
+    expect(response(advocate.choose('supportive')).contributions[0].persona).toBe('myra');
+  });
+
+  it('keeps a green follow-up in support until the user chooses to dismiss', () => {
+    const advocate = session();
+    advocate.observe(assessment());
+    advocate.choose('supportive');
+    expect(advocate.observe(assessment([], CrisisLevel.GREEN))).toMatchObject({ status: 'active' });
+    expect(advocate.choose('dismiss')).toMatchObject({ status: 'cooldown' });
+    expect(advocate.observe(assessment([], CrisisLevel.GREEN))).toMatchObject({ status: 'cooldown' });
   });
 
   it('enforces the normalized Myra floor, preserves exclusions, and selects at most three contributors', () => {
@@ -168,6 +218,7 @@ describe('PersonaOrchestrator', () => {
       expect(turn.weights.echo).toBe(0);
       expect(turn.contributions.length).toBeLessThanOrEqual(3);
       expect(turn.contributions.map(item => item.persona)).not.toContain('echo');
+      expect(turn.contributions.map(item => item.persona)).toContain('myra');
     }
     expect(() => session({ preferences: { excludedPersonas: ['myra'] } })).toThrow(/myra/i);
     expect(() => session({ myraFloor: 0 })).toThrow(/floor/i);

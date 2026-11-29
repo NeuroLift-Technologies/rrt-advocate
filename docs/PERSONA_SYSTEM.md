@@ -2,21 +2,19 @@
 
 **Version:** 2.2 (canonical; supersedes the intermediate v2.1 label) | **Status:** Canonical design; restoration scheduled | **Authority:** Joshua W. Dorsey, Sr.
 
-**Identity:** The RRT Advocate is the five-persona burnout support system (Ash, Sol, Echo, Kai, Myra). That is the system, under both its original standalone specification (September 2025) and its current operation as the protective layer of the NeuroLift Solidarity Framework. The framework changes where it is deployed and what governs it; it does not change what the system is.
+**Identity:** RRT AIdvocAIte (RRTA) is the **Real-Time Crisis Intervention & Protective Layer of the Solidarity Framework**. Its five personas, Ash, Sol, Echo, Kai, and Myra, each support a distinct burnout experience. The system originated in neurodivergent burnout research and serves anyone experiencing acute distress.
 
 This document is the canonical statement of what the RRT Advocate is and how the five-persona support system works. It consolidates the original September 2025 specification set (Crisis Detection Engine, Orchestration System, Persona Fusion Mechanism, Persona Specification Sheets, User Journey & Activation Dialogue) with the Notion Project Hub record, and it supersedes the assumption that the RRT Advocate is a detection library. The detection library is one component.
 
 ## 1. Mission
 
-Provide immediate, consent-first, shame-resistant support for acute ADHD-related distress: burnout, overwhelm, shutdown, task paralysis, shame spirals, and hyperfocus loops. The system is a support tool, never a therapist, never an emergency service, never the only safe support.
+Provide immediate, consent-first, shame-resistant support for people experiencing burnout, overwhelm, shutdown, task paralysis, shame spirals, or hyperfocus loops. RRTA can support the person directly and guide the AI as it proposes its next step or response. The Crisis Detection Engine supplies assessment signals to the five-persona system.
 
 ## 1a. Position Within the Solidarity Framework
 
-The five-persona system is the product; the framework is its operating context:
-
 - **TOI (Terms of Interaction):** the user's declared interaction preferences are the standing input the Orchestration System honors.
 - **OTOI (Orchestrated TOI):** multi-agent honoring layer; the Orchestration System operates under it.
-- **RRT Advocate (this system):** the protective layer for acute distress. Its Crisis Detection Engine is an acute-distress detector, not a long-term drift detector.
+- **RRT AIdvocAIte (this system):** the protective layer for acute distress. The Crisis Detection Engine supplies acute-distress assessments to the persona system.
 - **Sleepwalker Protocol:** the neighboring pillar that governs sustained emotional continuity across time; the boundary between the two is acute crisis (RRTA) versus cascades-of-drift over prolonged use (Sleepwalker).
 - **ASFDK:** the deployment kit that packages the four pillars. The Phase 4 TypeScript preview uses the `RRTPrecheckResult` contract at the agent-to-model boundary. `nlt-sdl` supplies routing and constraints. After consent, RRTA supplies weighted persona guidance for an observable plan, tool-call proposal, or draft reply. The host reviews the model candidate before acting on it.
 
@@ -43,7 +41,7 @@ Mirrors the internal monologue compassionately, detects shame spiral language ("
 Redirects unhelpful fixation and hyperfocus loops toward structured action or, equally important, toward recovery and rest. Offers pattern interruption (small physical actions) and constructive channeling.
 
 ### Myra: Relational Safety & Co-regulation
-Builds and rebuilds trust through a steady, near-silent co-regulating presence, especially during nonverbal shutdown. Primary actor in Silent Mode. Myra's weight always maintains a minimum baseline by design, reducing the risk that the interaction becomes unsafe or invalidating. This floor is an intended safeguard, not a guaranteed outcome.
+Builds and rebuilds trust through a steady, near-silent co-regulating presence, especially during nonverbal shutdown. Primary actor in Silent Mode. Myra maintains a minimum weight and contributes to every active blend.
 
 ## 4. Persona Fusion Mechanism
 
@@ -56,20 +54,24 @@ The system does not switch between personas. The Orchestration System maintains 
 
 Weights of unengaged personas decay over turns. Blending combines dialogue fragments and strategic intents of the top two or three weighted personas into one coherent response: "It sounds like you're feeling completely exhausted, and it makes perfect sense that you feel that way" blends Echo's reflective opening with Ash's validation. Generation smooths the selected fragments into natural language while preserving their strategic intent. It may run locally or use a disclosed hosted model under the deployment's data handling and consent rules.
 
+Myra holds one of the available contributor places, including when her weight ranks below the cutoff. At first contact in supportive or directive mode, Ash leads or shares the lead when the user's preferences allow Ash. The first validated blend establishes validation before Sol can contribute. When shutdown is detected, Myra leads and the blend pauses task scaffolding. Shutdown updates a pending prompt while preserving the user's choice.
+
 ## 5. Activation Dialogue (consent gate)
 
 Initial prompt: "Hey, I've noticed things might be feeling a bit heavy right now. It's okay. I'm here to help, if you'd like. How would you prefer I show up for you right now?"
 
 - **"Just be here with me"** (Supportive Default): prioritizes Ash and Echo.
 - **"Words are too much"** (Minimal Interaction / Silent Mode): heavily weights Myra; minimal UI, calming visuals.
-- **"Help me get unstuck"** (Directive / Action-Oriented): weights Sol and Kai.
+- **"Help me get unstuck"** (Directive / Action-Oriented): opens with validation, then weights Sol and Kai as the user moves toward action.
 - **"I'm okay, thanks"** (Dismiss): honored, returns to normal chat, CDE enters cool-down.
 
 User configuration: default tone, custom button labels, and the ability to disable the RRT Advocate entirely.
 
+In the TypeScript preview, support stays active after a GREEN result until the user dismisses or disables it, or the host takes over routing. A single low-risk observation leaves the user's chosen support in place.
+
 ## 6. Safety Invariants
 
-- Myra maintains a minimum weight at all times. This floor is an intended safeguard, not a guaranteed safety outcome.
+- Every active blend includes Myra at or above the configured weight floor. Silent Mode uses Myra alone.
 - Blended output passes a validation check before delivery. The Phase 2 prototype requires a separate host-supplied validation policy for the final candidate and withholds rejected output.
 - Dismiss is always honored; cool-down prevents immediate re-triggering except on severe escalation.
 - The system never claims to be therapy, medical advice, or a crisis service; emergency resources (988 in the US) are surfaced in documentation and interfaces.
@@ -95,6 +97,8 @@ User configuration: default tone, custom button labels, and the ability to disab
 
 ## Provenance
 
+- The November 29, 2026 [owner review of PR #56](https://github.com/NeuroLift-Technologies/rrt-advocate/pull/56#pullrequestreview-6103113682) clarified the universal, dual human–AI scope and directed enforcement of the existing first-contact sequencing rules.
+- During the PR #56 follow-up on November 29, 2026, Joshua directed that Myra contribute to every active blend. The numerical floor remains in effect.
 - Original specification set, version 1.0, September 11, 2025 (CDE spec, Orchestration System spec, Persona Fusion Mechanism, Persona Specification Sheets, User Journey & Activation Dialogue Tree).
 - Owner direction during issue #55 Phase 1 removed the requirement for exclusively on-device processing. The original documents record the earlier privacy design.
 - NeuroLift Technologies Project Hub (Notion): RRT Advocate - Crisis Intervention & ADHD Support.

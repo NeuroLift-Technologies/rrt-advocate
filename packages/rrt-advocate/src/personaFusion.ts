@@ -94,15 +94,24 @@ const SIGNALS = new Map<string, DistressSignal>([
 ]);
 
 export function assessmentSignal(assessment: Pick<CrisisAssessment, 'primaryIndicators'>): DistressSignal | undefined {
+  let primary: DistressSignal | undefined;
   for (const indicator of assessment.primaryIndicators) {
     const signal = SIGNALS.get(indicator);
-    if (signal) return signal;
+    if (signal === 'shutdown') return signal;
+    primary ??= signal;
   }
+  return primary;
 }
 
 function rank(weights: PersonaWeights): Persona[] {
   return PERSONAS.filter(persona => weights[persona] > 0)
     .sort((left, right) => weights[right] - weights[left]);
+}
+
+function selectContributors(weights: PersonaWeights): Persona[] {
+  const ranked = rank(weights);
+  const selected = ranked.slice(0, 3);
+  return selected.includes('myra') ? selected : [...ranked.slice(0, 2), 'myra'];
 }
 
 function normalizeWithFloor(scores: PersonaWeights, floor: number): PersonaWeights {
@@ -138,13 +147,16 @@ export function buildFusionResponse(
   myraFloor: number,
   previous?: BlendState,
 ): FusionResponse {
-  const scores = { ...(trigger === 'self-blame' ? SELF_BLAME_TRIGGER : BASELINES[trigger]) };
   if (tone === 'silent') {
     return createResponse(tone, { ash: 0, sol: 0, echo: 0, kai: 0, myra: 1 });
   }
 
+  const shutdown = turn.state === 'shutdown' || (trigger === 'shutdown' && turn.state === undefined);
+  const effectiveTrigger = shutdown ? 'shutdown' : trigger;
+  const baseline = effectiveTrigger === 'self-blame' ? SELF_BLAME_TRIGGER : BASELINES[effectiveTrigger];
+  const scores = { ...baseline };
   const state = turn.state && BASELINES[turn.state];
-  const bias = feedbackBias(turn.feedback, previous);
+  const bias = shutdown ? {} : feedbackBias(turn.feedback, previous);
   for (const persona of PERSONAS) {
     if (preferences.excludedPersonas?.includes(persona)) {
       scores[persona] = 0;
@@ -154,12 +166,18 @@ export function buildFusionResponse(
     if (preferences.preferredPersonas?.includes(persona)) scores[persona] *= 1.25;
   }
 
+  if (shutdown || !previous) scores.sol = 0;
+  if (!previous && !preferences.excludedPersonas?.includes('ash')) {
+    // Establish validation before task scaffolding. In shutdown, Myra leads with Ash alongside.
+    const leadingScore = Math.max(scores.echo, scores.kai, shutdown ? 0 : scores.myra);
+    scores.ash = Math.max(scores.ash, leadingScore);
+  }
   let weights = normalizeWithFloor(scores, myraFloor);
-  if (previous) {
+  if (previous && !shutdown) {
     const engaged = rank(weights).slice(0, 3);
     for (const persona of PERSONAS) {
       if (preferences.excludedPersonas?.includes(persona)) continue;
-      scores[persona] = engaged.includes(persona)
+      scores[persona] = (persona === 'myra' || engaged.includes(persona))
         ? weights[persona] + previous.weights[persona] * 0.35
         : previous.weights[persona] * 0.5;
     }
@@ -169,7 +187,7 @@ export function buildFusionResponse(
 }
 
 function createResponse(tone: SupportTone, weights: PersonaWeights): FusionResponse {
-  const selected = rank(weights).slice(0, 3);
+  const selected = selectContributors(weights);
   const text = selected.map((persona, index) => {
     const fragment = DIALOGUE[persona];
     return index === 0 ? fragment.lead : fragment.follow;

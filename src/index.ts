@@ -130,12 +130,15 @@ async function handleChatRequest(request: Request, env: Env): Promise<Response> 
 
       if (checkpoint?.status === "disabled") {
         result = { status: "disabled" };
-      } else if (checkpoint?.status === "active" && checkpoint.tone === "silent") {
-        result = { status: "awaiting-turn" };
       } else {
         const assessment = assessSupport(latest.content);
-        risk = RISK_LEVEL[assessment.crisisLevel];
-        result = support.observe(assessment, { feedback: requestedFeedback(body.feedback) });
+        if (checkpoint?.status === "active" && checkpoint.tone === "silent" &&
+            assessment.crisisLevel !== CrisisLevel.BLACK) {
+          result = { status: "awaiting-turn" };
+        } else {
+          risk = RISK_LEVEL[assessment.crisisLevel];
+          result = support.observe(assessment, { feedback: requestedFeedback(body.feedback) });
+        }
       }
     }
 
@@ -205,7 +208,7 @@ function validateSupportResponse(reply: FusionResponse, myraFloor: number): bool
     return reply.contributions.length === 1 && reply.contributions[0].persona === "myra" &&
       reply.text.trim().split(/\s+/).length <= 4;
   }
-  return reply.contributions.length > 0 && reply.contributions.length <= 3;
+  return reply.contributions.length <= 3 && reply.contributions.some(contribution => contribution.persona === "myra");
 }
 
 function supportPayload(result: OrchestrationResult) {

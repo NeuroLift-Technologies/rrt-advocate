@@ -104,6 +104,8 @@ The Worker passes the severity and indicator fields required by `SupportAssessme
 
 The coach is available in the Phase 4 source. The published assessment library predates this export.
 
+Pass an optional `FusionTurn` as the second argument to `coach.observe` to supply user-authorized structured state or feedback. The first active blend establishes validation before Sol contributes. Myra contributes to every active blend and leads on shutdown.
+
 ## Privacy
 
 The bundled pipeline runs in the calling process. The behavioral layer stores message timing, length, and HMAC-hashed word tokens. The orchestration session keeps the active trigger, tone, and last accepted blend in memory. Applications are responsible for disclosing any hosted processing and honoring consent and sharing choices.
