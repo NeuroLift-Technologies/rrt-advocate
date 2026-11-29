@@ -43,7 +43,7 @@ Mirrors the internal monologue compassionately, detects shame spiral language ("
 Redirects unhelpful fixation and hyperfocus loops toward structured action or, equally important, toward recovery and rest. Offers pattern interruption (small physical actions) and constructive channeling.
 
 ### Myra: Relational Safety & Co-regulation
-Builds and rebuilds trust through a steady, near-silent co-regulating presence, especially during nonverbal shutdown. Primary actor in Silent Mode. Myra's weight always maintains a minimum baseline so the interaction never becomes unsafe or invalidating.
+Builds and rebuilds trust through a steady, near-silent co-regulating presence, especially during nonverbal shutdown. Primary actor in Silent Mode. Myra's weight always maintains a minimum baseline by design, reducing the risk that the interaction becomes unsafe or invalidating. This floor is an intended safeguard, not a guaranteed outcome.
 
 ## 4. Persona Fusion Mechanism
 
@@ -69,7 +69,8 @@ User configuration: default tone, custom button labels, and the ability to disab
 
 ## 6. Safety Invariants
 
-- Myra maintains a minimum weight at all times.
+- Myra maintains a minimum weight at all times. This floor is an intended safeguard, not a guaranteed safety outcome.
+- Blended output passes a validation check before delivery, as a separately specified control. This output-validation control is specified here but not yet implemented; see the restoration roadmap.
 - Dismiss is always honored; cool-down prevents immediate re-triggering except on severe escalation.
 - The system never claims to be therapy, medical advice, or a crisis service; emergency resources (988 in the US) are surfaced in documentation and interfaces.
 - Local-first processing; the CDE never transmits raw conversation data.
