@@ -342,6 +342,7 @@ This section separates design from reality. Functionality is claimed only at the
 - **Specified (this README and [docs/PERSONA_SYSTEM.md](docs/PERSONA_SYSTEM.md)):** the complete five-persona system — fusion engine, orchestration, tiered activation, tone profiles, Silent Mode, intervention mechanics, distress event report, Recovery Kit, governance integration.
 - **Implemented and Validated (shipped):** the 3-layer Crisis Detection Engine as detection-and-assessment libraries (npm and PyPI 0.1.1, with tests). The packages perform detection and assessment only; they do not generate responses, interventions, or persona-blended output.
 - **Implemented (historical, not shipped):** the persona-era Python implementation of the fusion engine, orchestration, and activation tree, merged 2026-04-21 (PR #10), retired from main 2026-07-31 (PR #45), recoverable from Git history (commits `d6b743f1`, `61aea8c9`).
+- **Implemented (Phase 2 prototype in this source tree):** the TypeScript `PersonaOrchestrator` consumes `CrisisAssessment`, offers consent choices, and produces a validated template blend with a configured Myra floor and dismissal cooldown. See the [package integration guide](packages/rrt-advocate/README.md#persona-orchestration-in-this-source-tree).
 - **Demonstration (framing, not mechanism):** the Cloudflare Worker chat presents the five personas as system-prompt framing over Workers AI with a keyword-level pre-check and risk header. It does not run the canonical fusion engine.
 - **Production Ready:** none. All published surfaces carry the prototype disclaimer above.
 
@@ -352,7 +353,7 @@ npm install @neurolift-technologies/rrt-advocate   # TypeScript CDE
 pip install rrt-advocate                           # Python CDE
 ```
 
-These packages expose the CDE detection and assessment APIs only; see each package's README for usage. The five-persona support system is not yet in these packages.
+The published `0.1.1` packages expose the CDE detection and assessment APIs. The TypeScript orchestration prototype is available in this source tree.
 
 **Restoration workstream:** [issue #55](https://github.com/NeuroLift-Technologies/rrt-advocate/issues/55) tracks the phased restoration of the Persona Fusion Engine as the working mechanism, with the CDE as its sensor.
 The [Phase 1 audit](docs/persona-restoration-audit.md) records the historical source and the gaps against the current specification.

@@ -70,7 +70,7 @@ User configuration: default tone, custom button labels, and the ability to disab
 ## 6. Safety Invariants
 
 - Myra maintains a minimum weight at all times. This floor is an intended safeguard, not a guaranteed safety outcome.
-- Blended output passes a validation check before delivery, as a separately specified control. This output-validation control is specified here but not yet implemented; see the restoration roadmap.
+- Blended output passes a validation check before delivery. The Phase 2 prototype requires a separate host-supplied validation policy for the final candidate and withholds rejected output.
 - Dismiss is always honored; cool-down prevents immediate re-triggering except on severe escalation.
 - The system never claims to be therapy, medical advice, or a crisis service; emergency resources (988 in the US) are surfaced in documentation and interfaces.
 - Local, hosted, and hybrid deployments must disclose where detection and response processing occur and which data is shared. Honor the user's applicable consent and sharing choices, minimize transmitted inputs, and define retention and deletion for the deployment.
@@ -81,8 +81,8 @@ User configuration: default tone, custom button labels, and the ability to disab
 |---|---|
 | Crisis Detection Engine | Shipped: npm and PyPI detection libraries (assessment only) |
 | Worker demo | Shipped: persona prompt framing over Workers AI; does not run the fusion engine |
-| Orchestration System + Persona Fusion Engine | Specified (this document); implemented in the March-April 2026 Python tree; retired from main July 2026; recoverable from git history (commits `d6b743f1`, `61aea8c9`) |
-| Activation dialogue, Silent Mode, user configuration | Specified; not shipped |
+| Orchestration System + Persona Fusion Engine | Phase 2 TypeScript prototype consumes the CDE assessment and combines weighted dialogue fragments. The historical Python implementation is recoverable from commits `d6b743f1` and `61aea8c9`. |
+| Activation dialogue, Silent Mode, user configuration | TypeScript prototype exposes consent choices, Silent Mode, dismissal cooldown, and persona preferences. Worker UI integration is Phase 3. |
 
 ## 8. Restoration Roadmap
 
