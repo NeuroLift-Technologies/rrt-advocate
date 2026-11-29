@@ -138,6 +138,13 @@ export class PersonaOrchestrator {
     this.session = { status: 'disabled' };
   }
 
+  /** Drop active or pending support when the host takes over routing. */
+  suspend(): void {
+    if (this.session.status === 'active' || this.session.status === 'awaiting-consent') {
+      this.session = { status: 'idle' };
+    }
+  }
+
   /** Returns a detached session snapshot with weights and choices, without response text. */
   checkpoint(): OrchestrationCheckpoint {
     return structuredClone(this.currentSession());

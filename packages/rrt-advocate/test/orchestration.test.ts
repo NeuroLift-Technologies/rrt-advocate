@@ -3,6 +3,7 @@ import {
   CrisisEngine,
   CrisisLevel,
   PersonaOrchestrator,
+  createPersonaModelCoach,
   type CrisisAssessment,
   type OrchestrationOptions,
   type OrchestrationResult,
@@ -39,6 +40,56 @@ function response(result: OrchestrationResult) {
   if (result.status !== 'active') throw new Error(`Expected a response, got ${result.status}`);
   return result.response;
 }
+
+describe('RRTA model coaching', () => {
+  it('provides Ash and Echo cues after consent and validates the blend before coaching', () => {
+    const validateResponse = vi.fn(() => true);
+    const coach = createPersonaModelCoach({ myraFloor: 0.1, cooldownMs: 60_000, validateResponse });
+    expect(coach.observe(assessment())).toMatchObject({ status: 'awaiting-consent' });
+    expect(validateResponse).not.toHaveBeenCalled();
+    const decision = coach.choose('supportive');
+    expect(decision).toMatchObject({
+      status: 'coaching',
+      guidance: {
+        tone: 'supportive',
+        cues: expect.arrayContaining([
+          expect.objectContaining({ persona: 'ash', intent: 'validate-exhaustion', direction: expect.stringContaining('Ease pressure') }),
+          expect.objectContaining({ persona: 'echo', intent: 'soften-self-blame' }),
+        ]),
+      },
+    });
+    expect(decision).not.toHaveProperty('response');
+    expect(validateResponse).toHaveBeenCalledOnce();
+  });
+
+  it('keeps shutdown support quiet and clears consent when the host takes over', () => {
+    const coach = createPersonaModelCoach({ myraFloor: 0.1, cooldownMs: 60_000, validateResponse: () => true });
+    const shutdown = assessment(['shutdown']);
+    coach.observe(shutdown);
+    const silent = coach.choose('silent');
+    expect(silent).toMatchObject({ status: 'silent', presence: expect.any(String) });
+    expect(silent).not.toHaveProperty('guidance');
+    coach.suspend();
+    expect(coach.choose('supportive')).toEqual({ status: 'idle' });
+    expect(coach.observe(shutdown)).toMatchObject({ status: 'awaiting-consent' });
+  });
+
+  it('leads with Myra when shutdown appears after task and overwhelm signals', () => {
+    const coach = createPersonaModelCoach({ myraFloor: 0.1, cooldownMs: 60_000, validateResponse: () => true });
+    coach.observe(assessment(['task_avoidance', 'overwhelm', 'shutdown']));
+    const decision = coach.choose('supportive');
+    expect(decision.status).toBe('coaching');
+    if (decision.status === 'coaching') {
+      expect(decision.guidance.cues[0]).toMatchObject({ persona: 'myra', intent: 'offer-steady-presence' });
+    }
+  });
+
+  it('withholds guidance when the blend fails validation', () => {
+    const coach = createPersonaModelCoach({ myraFloor: 0.1, cooldownMs: 60_000, validateResponse: () => false });
+    coach.observe(assessment());
+    expect(coach.choose('supportive')).toEqual({ status: 'response-rejected' });
+  });
+});
 
 describe('PersonaOrchestrator', () => {
   it('uses the real CDE assessment and asks for consent before producing any response', async () => {

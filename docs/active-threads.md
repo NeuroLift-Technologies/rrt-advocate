@@ -15,6 +15,7 @@
 | THREAD-010 | [Issue #55](https://github.com/NeuroLift-Technologies/rrt-advocate/issues/55) Phase 1 recovery and audit | Codex | `codex/issue-55-phase-1` | Recovery and audit complete on local branch. Awaiting review. | 2026-11-28 |
 | THREAD-011 | [Issue #55](https://github.com/NeuroLift-Technologies/rrt-advocate/issues/55) Phase 2 TypeScript orchestration and fusion | Codex | `codex/issue-55-phase-2` | Local implementation awaiting review | 2026-11-28 |
 | THREAD-012 | [Issue #55](https://github.com/NeuroLift-Technologies/rrt-advocate/issues/55) Phase 3 Worker and consent UI integration | Codex | `codex/issue-55-phase-3` | Local implementation awaiting review | 2026-11-29 |
+| THREAD-013 | [Issue #55](https://github.com/NeuroLift-Technologies/rrt-advocate/issues/55) Phase 4 ASFDK model coaching and SDL routing | Codex | `codex/issue-55-phase-4` | Local preview awaiting review | 2026-11-29 |
 
 ---
 

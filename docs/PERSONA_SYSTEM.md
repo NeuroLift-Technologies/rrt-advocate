@@ -18,7 +18,7 @@ The five-persona system is the product; the framework is its operating context:
 - **OTOI (Orchestrated TOI):** multi-agent honoring layer; the Orchestration System operates under it.
 - **RRT Advocate (this system):** the protective layer for acute distress. Its Crisis Detection Engine is an acute-distress detector, not a long-term drift detector.
 - **Sleepwalker Protocol:** the neighboring pillar that governs sustained emotional continuity across time; the boundary between the two is acute crisis (RRTA) versus cascades-of-drift over prolonged use (Sleepwalker).
-- **ASFDK:** the deployment kit that packages the four pillars. Planned integration: an `RRTPrecheckResult` contract will let ASFDK-deployed agents consult this protective layer before proceeding; no such contract is implemented yet.
+- **ASFDK:** the deployment kit that packages the four pillars. The Phase 4 TypeScript preview uses the `RRTPrecheckResult` contract at the agent-to-model boundary. `nlt-sdl` supplies routing and constraints. After consent, RRTA supplies weighted persona guidance for an observable plan, tool-call proposal, or draft reply. The host reviews the model candidate before acting on it.
 
 ## 2. System Flow
 
@@ -83,13 +83,14 @@ User configuration: default tone, custom button labels, and the ability to disab
 | Worker demo | Phase 3 source integrates the fusion engine using hosted keyword assessments. Ordinary chat uses Workers AI and support uses validated templates. |
 | Orchestration System + Persona Fusion Engine | Phase 2 TypeScript prototype consumes the CDE assessment and combines weighted dialogue fragments. The historical Python implementation is recoverable from commits `d6b743f1` and `61aea8c9`. |
 | Activation dialogue, Silent Mode, user configuration | The Worker UI exposes consent choices, Silent Mode, dismissal cooldown, and opt-out. The TypeScript prototype also accepts persona preferences. |
+| Agent-to-model protection | Phase 4 preview pairs `createPersonaModelCoach` with ASFDK's `createRrtModelSession` and published `nlt-sdl` routing. Adoption requires a host integration and an approved review policy. |
 
 ## 8. Restoration Roadmap
 
 1. Recover the persona-era Python tree from Git history and [audit it against this specification](persona-restoration-audit.md).
 2. Port the Orchestration System and Persona Fusion Engine to TypeScript with the CDE as its input sensor. Verify that a separate output-validation step checks the final response before delivery.
 3. Wire the [Worker demo](rrt-aidvocaite-worker.md) to the fusion engine, show hosted-processing disclosure, and let the user choose how to proceed.
-4. Integrate with ASFDK through the planned RRTPrecheckResult contract so framework-deployed agents consult the protective layer.
+4. Integrate with ASFDK through `RRTPrecheckResult`. The model-step preview checks `nlt-sdl` first, gates coaching on the user's choice, and holds model proposals for review before action or delivery.
 5. Test against crisis simulation scenarios; pass nlt-redteam adversarial review; publish with prototype disclaimers intact.
 
 ## Provenance

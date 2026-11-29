@@ -98,6 +98,12 @@ The prototype uses the CDE's existing elevated, high, and critical classificatio
 
 The Worker passes the severity and indicator fields required by `SupportAssessment`. The full `CrisisAssessment` is also accepted. Hosts can resume a conversation from `checkpoint()` using the constructor's second argument. Checkpoints include consent state and prior weights, and must be authenticated before restoration across a trust boundary.
 
+### Persona coaching for ASFDK model steps
+
+`createPersonaModelCoach(options)` uses the same orchestration options and consent choices as `PersonaOrchestrator`. Give a dedicated coach to ASFDK's Phase 4 `createRrtModelSession` for each conversation. ASFDK passes the severity and semantic indicator names from `nlt-sdl`. Active supportive and directive sessions supply weighted strategy cues for the host model. Silent Mode produces validated presence copy. ASFDK separately requires the host to approve a proposed plan, tool call, or reply before using it.
+
+The coach is available in the Phase 4 source. The published assessment library predates this export.
+
 ## Privacy
 
 The bundled pipeline runs in the calling process. The behavioral layer stores message timing, length, and HMAC-hashed word tokens. The orchestration session keeps the active trigger, tone, and last accepted blend in memory. Applications are responsible for disclosing any hosted processing and honoring consent and sharing choices.

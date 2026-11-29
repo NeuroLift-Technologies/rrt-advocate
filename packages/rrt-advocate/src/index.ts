@@ -35,6 +35,7 @@ export { SentimentLayer, type PolarityAnalyzer } from './sentimentLayer.js';
 export { BehavioralLayer } from './behavioralLayer.js';
 export { CrisisDetector, CrisisIndicators } from './crisisDetector.js';
 export { CrisisAssessor } from './crisisAssessor.js';
+export { createPersonaModelCoach, type PersonaModelDecision, type PersonaModelGuidance } from './modelCoaching.js';
 export {
   PersonaOrchestrator,
   type ActivationChoice,

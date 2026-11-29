@@ -65,7 +65,7 @@ The four components TOI, OTOI, RRT AIdvocAIte, and Sleepwalker are the framework
 
 The RRT AIdvocAIte is the **acute-distress protective layer** operating within that governed architecture — it ensures that when a user is most vulnerable, the system responds with protection, not indifference. It is not an enforcement layer of TOI or OTOI; enforcement belongs to OTOI and the Harness.
 
-**Responsibility boundary:** TOI is the user's authored preference layer; OTOI is its operational interpretation and enforcement; the Harness is the runtime enforcement boundary. The RRT AIdvocAIte does not assume OTOI or Harness responsibilities — it operates within them. Planned integration: an `RRTPrecheckResult` contract will let ASFDK-deployed agents consult this protective layer before proceeding; no such contract is implemented yet.
+**Responsibility boundary:** TOI holds the user's authored preferences, OTOI interprets and enforces them, and the Harness provides runtime enforcement. The Phase 4 ASFDK preview uses `nlt-sdl` routing and RRTA persona coaching at the agent-to-model boundary. `RRTPrecheckResult` gives the host the route before it requests a model step. The host reviews proposed steps and replies before use.
 
 **Acute vs. longitudinal:** the RRT AIdvocAIte handles acute distress detection and intervention. Sustained emotional continuity and cascades-of-drift over prolonged use are the Sleepwalker Protocol's territory. The CDE is an acute-distress detector and must not be claimed to answer long-term drift.
 
@@ -344,6 +344,7 @@ This section separates design from reality. Functionality is claimed only at the
 - **Implemented (historical, not shipped):** the persona-era Python implementation of the fusion engine, orchestration, and activation tree, merged 2026-04-21 (PR #10), retired from main 2026-07-31 (PR #45), recoverable from Git history (commits `d6b743f1`, `61aea8c9`).
 - **Implemented (Phase 2 prototype in this source tree):** the TypeScript `PersonaOrchestrator` consumes `CrisisAssessment`, offers consent choices, and produces a validated template blend with a configured Myra floor and dismissal cooldown. See the [package integration guide](packages/rrt-advocate/README.md#persona-orchestration-in-this-source-tree).
 - **Demonstration (Phase 3 in this source tree):** the Worker feeds its keyword pre-check into the TypeScript fusion engine. The UI offers hosted-processing consent, four support choices, Silent Mode, and dismissal. Ordinary chat streams through Workers AI. See the [Worker integration guide](docs/rrt-aidvocaite-worker.md).
+- **Integration preview (Phase 4 in this source tree):** the [model coach](packages/rrt-advocate/README.md#persona-coaching-for-asfdk-model-steps) supplies validated persona guidance to ASFDK after consent. SDL routing precedes each protected turn, and the host reviews model proposals before use.
 - **Production Ready:** none. All published surfaces carry the prototype disclaimer above.
 
 **Package Quick Start (detection component only):**
