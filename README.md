@@ -18,16 +18,19 @@ The complete system described in this README is specified, not yet shipped; see 
 
 ## Local Development (Repository Snapshot)
 
-Because this repository references external NeuroLift modules that are not vendored here, runtime execution requires the broader ecosystem on `PYTHONPATH`. For this standalone snapshot, the fastest way to validate behavior is via the unit tests that use local stubs.
+The currently validated test suite is the TypeScript package's: `cd packages/rrt-advocate && npm test`. Run it from a Node toolchain.
+
+The historical Python snapshot instructions below refer to the persona-era tree (recoverable from Git history); on the current main they match no test files, so `pytest` exits without running tests. The Python package (`src/rrt_advocate/`) has no test suite on main yet; one is tracked in [issue #55](https://github.com/NeuroLift-Technologies/rrt-advocate/issues/55).
 
 ```bash
+# Historical persona-era snapshot instructions (not runnable on current main)
 python -m venv .venv
 source .venv/bin/activate
 pip install -U pip pytest pytest-asyncio
 pytest
 ```
 
-Project tooling defaults are defined in `pyproject.toml`. Current package tests: `cd packages/rrt-advocate && npm test` (TypeScript) and `python -m pytest src/rrt_advocate/` (Python package).
+Project tooling defaults are defined in `pyproject.toml`.
 
 ---
 
@@ -58,7 +61,7 @@ The RRT AIdvocAIte is one of four components in the Solidarity Framework:
 
 The RRT AIdvocAIte is the **runtime enforcement layer** of TOI-OTOI — it ensures that when a user is most vulnerable, the system responds with protection, not indifference.
 
-**Responsibility boundary:** TOI is the user's authored preference layer; OTOI is its operational interpretation and enforcement; the Harness is the runtime enforcement boundary. The RRT AIdvocAIte does not assume OTOI or Harness responsibilities — it operates within them. ASFDK integrates this protective layer through the `RRTPrecheckResult` contract, so framework-deployed agents consult it before proceeding.
+**Responsibility boundary:** TOI is the user's authored preference layer; OTOI is its operational interpretation and enforcement; the Harness is the runtime enforcement boundary. The RRT AIdvocAIte does not assume OTOI or Harness responsibilities — it operates within them. Planned integration: an `RRTPrecheckResult` contract will let ASFDK-deployed agents consult this protective layer before proceeding; no such contract is implemented yet.
 
 **Acute vs. longitudinal:** the RRT AIdvocAIte handles acute distress detection and intervention. Sustained emotional continuity and cascades-of-drift over prolonged use are the Sleepwalker Protocol's territory. The CDE is an acute-distress detector and must not be claimed to answer long-term drift.
 
@@ -120,7 +123,7 @@ All personas are:
 
 The system does not switch between characters. The Orchestration System maintains a real-time weight per persona (for example `{ "ash": 0.45, "sol": 0.05, "echo": 0.35, "kai": 0.05, "myra": 0.10 }`), recalculated every conversational turn from four inputs: the crisis type from the Activation Trigger, the user's real-time state, the user's TOI preferences, and the user's responses (feedback loop). Weights of unengaged personas decay over turns. The output is a single blended voice — not "Ash says X, then Sol says Y."
 
-**Safety floor:** Myra's weight maintains a minimum baseline at all times, so the interaction never becomes unsafe or invalidating, regardless of which persona leads.
+**Safety floor (intended safeguard):** Myra's weight maintains a minimum baseline at all times by design, reducing the risk of unsafe or invalidating interactions. This is a design control, not a guaranteed outcome; output validation is specified separately in [docs/PERSONA_SYSTEM.md](docs/PERSONA_SYSTEM.md).
 
 The full technical specification (weighting algorithm, blend logic, activation behavior, safety invariants) lives in [docs/PERSONA_SYSTEM.md](docs/PERSONA_SYSTEM.md).
 
@@ -431,7 +434,7 @@ The RRT AIdvocAIte is grounded in comprehensive research across 81 sources cover
 
 The RRT AIdvocAIte is positioned as **essential safety infrastructure** — not optional tooling:
 
-- **Garcia v. Character.AI settlement (2025)** established that AI systems can be held liable for mental health harms, validating active crisis intervention as a legal necessity
+- **Garcia v. Character.AI** (parties reported a settlement on January 7, 2026) underscored that AI systems can face legal accountability for mental health harms, reinforcing the case for active crisis intervention
 - **Investor liability** — VCs and cloud providers face aiding/abetting exposure when funding AI without proper safety infrastructure
 - **Multi-model routing** — platforms that auto-select models need the RRT AIdvocAIte as the safety layer underneath every task selection
 - **Cross-modality** — works across text, voice, and video interactions
