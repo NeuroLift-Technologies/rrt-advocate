@@ -21,7 +21,7 @@
 
 | PR | Title | Agent | Status | Notes |
 |---|---|---|---|---|
-| [PR #54](https://github.com/NeuroLift-Technologies/rrt-advocate/pull/54) | docs: RRT Advocate identity restoration (five-persona system) + nltotoi.json beacon fix | Vibe | Draft, awaiting Joshua review | Restoration workstream tracked in issue #55 |
+| [PR #54](https://github.com/NeuroLift-Technologies/rrt-advocate/pull/54) | docs: RRT Advocate identity restoration (five-persona system) + nltotoi.json beacon fix | Vibe | Open (ready for review), awaiting Joshua review | Restoration workstream tracked in issue #55 |
 
 > **Architectural PRs #7–#10** (crisis-intervention protective layer) are all resolved: **#10 ✅ merged** (2026-04-21); **#7, #8, #9 ❌ closed** (superseded). No architectural PRs are currently pending review. Per OTOI Section 8, any future architectural change still requires Joshua W. Dorsey, Sr.'s explicit approval before merge.
 
